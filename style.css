@@ -1,0 +1,2822 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@font-face {
+    font-family: 'Fixel Regular';
+    src: local('Fixel Display Regular'), local('Fixel-Display-Regular'),
+    url('assets/fonts/FixelDisplay-Regular.woff2') format('woff2'),
+    url('assets/fonts/FixelDisplay-Regular.woff') format('woff'),
+    url('assets/fonts/FixelDisplay-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Fixel Bold';
+    src: local('Fixel Display Bold'), local('Fixel-Display-Bold'),
+    url('assets/fonts/FixelDisplay-Bold.woff2') format('woff2'),
+    url('assets/fonts/FixelDisplay-Bold.woff') format('woff'),
+    url('assets/fonts/FixelDisplay-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Fixel Semibold';
+    src: local('Fixel Display SemiBold'), local('Fixel-Display-SemiBold'),
+    url('assets/fonts/FixelDisplay-SemiBold.woff2') format('woff2'),
+    url('assets/fonts/FixelDisplay-SemiBold.woff') format('woff'),
+    url('assets/fonts/FixelDisplay-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Basenji ExtraLight';
+    src: url('assets/fonts/basenji-extralight.otf') format('opentype');
+    font-weight: 100;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Basenji Light';
+    src: url('assets/fonts/basenji-light.otf') format('opentype');
+    font-weight: 300;
+    font-style: normal;
+}
+.basenji-extralight {font-family: 'Basenji ExtraLight', sans-serif;}
+.basenji-light {font-family: 'Basenji Light', sans-serif;}
+.fixel-regular {font-family: 'Fixel Regular', sans-serif;}
+.fixel-bold {font-family: 'Fixel Bold', sans-serif;}
+.fixel-semibold {font-family: 'Fixel Semibold', sans-serif;}
+.inter-medium {font-family: 'Inter', sans-serif;  font-weight: 500;}
+.inter-regular {font-family: 'Inter', sans-serif;  font-weight: 400;}
+.inter-bold {font-family: 'Inter', sans-serif; font-weight: 600;}
+.color-white {color: #FFFFFF;}
+.bg-pink {background-color: #F25B92;}
+.bg-light-pink {background-color: #FF70A4;}
+.bg-grey {background-color: rgba(255, 255, 255, 0.26);}
+.bg-black {background-color: #1D1D1D;}
+.bg-dark-pink {background-color: #dd3b76;}
+
+html {
+    font-size: 20px;
+    background: #FFFFFF;
+    scroll-behavior: smooth;
+}
+section.tariffs .disclaimer {
+    margin-bottom: 1rem;
+    display: block;
+    padding: 0 2rem !important;
+}
+section.tariffs .disclaimer,
+section.tariffs .disclaimer span,
+section.tariffs .disclaimer a {
+    opacity: .5;
+    text-align: center;
+    font-size: .8rem;
+    font-family: 'Inter', sans-serif;
+}
+section.tariffs .disclaimer a {
+    text-decoration: underline;
+    opacity: 1;
+}
+section.tariffs .disclaimer span {
+    font-weight: 1000;
+    font-family: "Fixel Semibold", sans-serif;
+    opacity: 1;
+}
+html main {
+    overflow: hidden;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    color: #1D1D1D;
+    letter-spacing: 0;
+    line-height: 104%;
+    text-decoration: none;
+    border: none;
+}
+button {
+    border: none;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+}
+header {
+    overflow: hidden;
+    display: flex;
+    padding: 0;
+    position: relative;
+}
+header > div {
+    display: flex;
+    flex: 1;
+}
+header .title-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    justify-content: center;
+}
+header .title-wrapper .logo {
+    display: block;
+    width: 70%;
+    height: auto;
+}
+header .title > div.marquee-text {
+    font-size: 3.5rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    text-align: center;
+}
+header .right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+header .right img {
+    width: 80%;
+    display: block;
+    margin: auto;
+}
+header .right .pre {
+    text-align: center;
+    line-height: 115%;
+    font-size: 1.25rem;
+    background: #f1f1f1;
+    border-radius: 100px;
+    margin-top: -3rem;
+    min-width: 75%;
+    padding: .75rem 2.5rem;
+
+    box-shadow:
+            0 -10px 20px 10px rgba(255, 255, 255, 0.95),
+            0 -20px 35px 15px rgba(255, 255, 255, 0.75),
+            0 0 15px 5px rgba(255, 255, 255, 0.8);
+
+    position: relative;
+    z-index: 2;
+}
+header .right .pre span {
+    font-size: 1.5rem;
+}
+header .right .text {
+    font-size: 1.1rem;
+    text-align: center;
+    margin: 1rem auto;
+}
+header .button,
+section.exmaples .button {
+    width: 75%;
+    border: 5px solid transparent;
+    border-radius: 100px;
+
+    background:
+            linear-gradient(
+                    180deg,
+                    #ff86b8 0%,
+                    #f25b92 22%,
+                    #ed367d 45%,
+                    #c9145d 75%,
+                    #a70042 100%
+            ) padding-box,
+            linear-gradient(
+                    180deg,
+                    #ffb5d3 0%,
+                    #ff89ba 25%,
+                    #f25b92 55%,
+                    #e2327a 100%
+            ) border-box;
+
+    box-shadow:
+            inset 0 3px 8px rgba(255, 255, 255, 0.4),
+            inset 0 -5px 10px rgba(112, 0, 43, 0.4),
+            -8px 11px 6px rgba(65, 0, 27, 0.65),
+            -13px 15px 10px rgba(48, 0, 20, 0.28);
+
+    color: #ffffff;
+    cursor: pointer;
+    padding: 1.5rem 1rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 1.5rem;
+}
+header .right .button {
+    display: none;
+}
+section.for {
+    padding: 2rem 4rem;
+    background-image: url("assets/images/personal-brand-bg.png"), url("assets/images/benefit-image-3.png");
+    background-repeat: no-repeat;
+    background-size: 20% auto, 20% auto;
+    background-position: 0 60%, 100% 10%;
+}
+section.for .title {
+    width: fit-content;
+    padding-left: 2rem;
+    text-align: center;
+    font-size: 4rem;
+    margin-bottom: 2rem;
+}
+section.for .content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+section.for .content .item {
+    display: flex;
+    gap: 2rem;
+    padding: 1.5rem;
+    width: 75%;
+}
+section.for .content .item:first-of-type {
+    background: #F25B92;
+}
+section.for .content .item:nth-of-type(2) {
+    flex-direction: row-reverse;
+    align-self: end;
+    border: 1px solid #C9C9C9;
+    background: #FFFFFF;
+}
+section.for .content .item:nth-of-type(3) {
+    background: #1D1D1D;
+}
+section.for .content .item .inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    width: 100%;
+}
+section.for .content .item img {
+    width: 20%;
+}
+section.for .content .item .main {
+    display: flex;
+    gap: .25rem;
+    align-items: center;
+    position: relative;
+}
+section.for .content .item:nth-of-type(2) .main {
+    background: #F25B92;
+    flex-direction: row-reverse;
+    padding: .75rem 4.5rem .75rem .75rem;
+}
+section.for .content .item:nth-of-type(3) .main {
+    background: #F25B92;
+}
+section.for .content .item:nth-of-type(2) .main div,
+section.for .content .item:nth-of-type(3) .main div {
+    color: #FFFFFF;
+}
+section.for .content .item .main {
+    padding: .75rem .75rem .75rem 4.5rem;
+    background: #FFFFFF;
+}
+section.for .content .item .main img {
+    width: 7.5rem;
+    position: absolute;
+    left: -2.5rem;
+}
+section.for .content .item:nth-of-type(2) .main img {
+    left: auto;
+    right: -2.5rem;
+}
+section.for .content .item .main div {
+    font-size: 1.5rem;
+}
+section.for .content .item .inner .text,
+section.for .content .item .inner .text span {
+    font-size: 1.1rem;
+    color: #ffffff;
+    line-height: 115%;
+}
+section.for .content .item:nth-of-type(2) .inner .text,
+section.for .content .item:nth-of-type(2) .inner .text span {
+    color: #1D1D1D;
+    text-align: right;
+}
+
+section.personal-brand .button,
+section.author .button,
+section.program .button,
+section.benefits .button {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-direction: row;
+    background-image: url("assets/images/button-bg.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    height: 9rem;
+    width: 100%;
+    text-align: center;
+    font-size: 1.2rem;
+    margin-left: -2rem;
+}
+section.personal-brand .button,
+section.author .button,
+section.program .button,
+section.benefits .button {
+    width: 25rem;
+}
+section.personal-brand .button {
+    margin: 2rem auto;
+}
+section.author .button:first-child {
+    align-self: center;
+    margin-right: 6rem;
+}
+header .button > span,
+section.exmaples .button > span,
+section.personal-brand .button > span,
+section.author .button > span,
+section.program .button > span,
+section.benefits .button > span {
+    width: 100%;
+    height: 100%;
+    padding-top: 2.8rem;
+    padding-left: 1rem;
+    text-align: center;
+}
+br.mobile {
+    display: none;
+}
+
+.toggle-btn img {
+    transition: transform 1s ease;
+}
+.toggle-btn img.rotated {
+    transform: rotate(60deg);
+}
+section.program > .title {
+    font-size: 5rem;
+    padding: 0 3rem 3rem 3rem;
+}
+section.program .title > div:first-child {
+    padding-left: 14rem;
+}
+section.author {
+    padding: 2rem 0 0 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    background-image: url("assets/images/author-bg.webp");
+    background-size: 70% 70%;
+    background-repeat: no-repeat;
+    background-position: 120% 25%;
+}
+section.author > .content {
+    display: flex;
+    gap: 1rem;
+}
+section.author > .content .right {
+    width: 60%;
+}
+section.author > .content .right img {
+    height: auto;
+    width: 100%;
+    image-rendering: auto;
+    object-fit: contain;
+}
+section.author > .content .left {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    width: 40%;
+}
+section.author .left > .nums {
+    display: flex;
+    gap: 2.5rem;
+}
+section.author .left > .nums > div {
+    display: flex;
+    flex-direction: column;
+    gap: .25rem;
+}
+section.author .left > .nums > div > div:first-child {
+    font-size: 1.7rem;
+}
+section.author .left > .author-text {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+}
+section.author .left > .author-text * {
+    color: #FFFFFF;
+}
+section.author .left > .author-text .name {
+    font-size: 2.5rem;
+    padding-bottom: .5rem;
+}
+section.author .left > .author-text .about {
+    font-size: 1.25rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid #FFFFFF;
+}
+section.author .left > .author-text .bottom {
+    padding-top: 1.75rem;
+}
+section.author .left > .achievements {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 1rem;
+}
+section.author .left > .achievements > div {
+    width: calc(50% - .5rem);
+    display: flex;
+    gap: 1rem;
+}
+section.author .left > .achievements .num {
+    color: #F25B92;
+}
+section.author .left > .achievements .text {
+    line-height: 120%;
+}
+section.author .button:last-child {
+    align-self: flex-end;
+}
+section.author .img-mobile {
+    display: none;
+}
+section.after {
+    padding: 3rem 3rem 3rem 0;
+}
+section.after .title {
+    display: flex;
+    flex-direction: column;
+}
+section.after .title > div {
+    font-size: 5rem;
+}
+section.after .title > div:last-child {
+    margin-left: 6rem;
+}
+section.after > .content {
+    display: flex;
+    gap: 1rem;
+}
+section.after > .content > .left {
+    width: 40%;
+}
+section.after > .content > .left img {
+    width: 100%;
+    height: 100%;
+}
+section.after > .content > .right {
+    width: 60%;
+}
+section.after .right > .wrapper {
+    display: flex;
+    flex-direction: column;
+}
+section.after .right > .wrapper > .after-row {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10%;
+    padding: 2rem 4rem 2rem 1.5rem;
+}
+section.after .right > .wrapper > .after-row:not(:nth-child(2)) {
+    border-top: 1px solid #C9C9C9;
+    border-bottom: 1px solid #C9C9C9;
+}
+section.after .wrapper > .after-row > .after-item {
+    display: flex;
+    gap: 1rem;
+    flex: 1;
+}
+section.after .after-item .text {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding-top: 1rem;
+}
+section.after .after-item .text > div:first-child {
+    font-size: 1.1rem;
+}
+section.after .after-item .img {
+    width: 3.5rem;
+    height: 3.5rem;
+}
+section.after .after-item .img img {
+    width: 100%;
+    height: 100%;
+}
+section.after .after-row:nth-child(2) > .after-item:last-child img.mobile {
+    display: none;
+}
+section.program {
+    position: relative;
+    overflow: hidden;
+}
+section.program > .content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0 25%;
+}
+section.program > .content .module-wrapper {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #C9C9C9;
+    border-bottom: 1px solid #C9C9C9;
+}
+section.program .module-wrapper > .header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+    padding: 2rem 0;
+}
+section.program .module-wrapper > .header .title {
+    font-size: 1.4rem;
+    text-align: center;
+}
+section.program .module-wrapper > .header .num {
+    font-size: 1.6rem;
+}
+section.program .module-wrapper > .header .num span {
+    color: #F25B92;
+}
+section.program .module-wrapper .toggle-btn {
+    width: 1.5rem;
+    height: 1.5rem;
+    min-width: 1.5rem;
+}
+section.program .module-wrapper .toggle-btn img {
+    width: 100%;
+    height: 100%;
+}
+.toggle-btn img {
+    transition: transform 1s ease;
+}
+.toggle-btn img.rotated {
+    transform: rotate(60deg);
+}
+section.program .module-wrapper > .details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+section.program .module-wrapper > .details > .top {
+    display: flex;
+    gap: 20%;
+    padding-left: 1rem;
+}
+section.program .details > .top > .left,
+section.program .details > .top > .right {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+section.program .details > .top > .left {
+    width: 70%;
+}
+section.program .details > .top > .left > .list,
+section.program .details > .top > .right  > .extra-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+section.program .details > .top > .right  > .extra-list {
+    gap: 1.25rem;
+}
+section.program .details > .top .item {
+    display: flex;
+    padding-left: .5rem;
+    padding-right: 1rem;
+    gap: 1rem;
+}
+section.program .details > .top .extra-list .item {
+    gap: .5rem;
+}
+section.program .details > .top .item .num {
+    font-size: 1rem;
+    font-family: "Fixel Semibold", sans-serif;
+    width: 2rem;
+    height: 2rem;
+    min-width: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #F25B92;
+    border-radius: 50%;
+    color: #FFFFFF;
+}
+section.program .details > .top .item .text {
+    font-size: 1rem;
+    align-self: center;
+    font-family: "Fixel Regular", sans-serif;
+}
+section.program .details > .top > .left > div:first-child,
+section.program .details > .top > .right > div:first-child {
+    font-size: 1.3rem;
+}
+section.program .details > .top > .right > div:first-child {
+    color: #F25B92;
+
+}
+section.program .details > .top > .right {
+    background: #F4F4F4;
+    padding: 1.5rem;
+}
+section.program .details > .top .item .circle {
+    width: .5rem;
+    height: .5rem;
+    min-width: .5rem;
+    background: #F25B92;
+    border-radius: 50%;
+}
+section.program .details > .bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+section.program .details > .bottom > div {
+    width: 100%;
+}
+section.program .details > .bottom > .bonus {
+    display: flex;
+    gap: 5px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem 2rem 1rem 8rem;
+    border: 1px solid #C9C9C9;
+    position: relative;
+}
+section.program .details > .bottom > .bonus .abs {
+    width: 10rem;
+    height: 10rem;
+    position: absolute;
+    left: -1rem;
+
+}
+section.program .details > .bottom > .bonus .abs img {
+    width: 100%;
+    height: 100%;
+}
+section.program .details > .bottom > .results {
+    padding: 3rem 5rem 2rem 4rem;
+}
+section.program .details > .bottom > .results {
+    display: flex;
+    gap: 2rem;
+}
+section.program .details > .bottom > .results > div:not(:first-child) {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+section.program .details > .bottom > .results .left,
+section.program .details > .bottom > .results .right {
+    padding-top: .5rem;
+}
+section.program .details > .bottom > .results .left .item,
+section.program .details > .bottom > .results .right .item {
+    font-size: 1rem;
+    line-height: 120%;
+    display: flex;
+    gap: .5rem;
+}
+section.program .details.hidden {
+    display: none;
+}
+.details {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 1.5s ease, opacity 1.5s ease;
+}
+
+.details.open {
+    max-height: 2000px;
+    opacity: 1;
+}
+section.program .button,
+section.benefits .button {
+    margin: 2rem auto 0 auto;
+}
+section.program > .abs {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 23rem;
+    height: 25rem;
+}
+section.program > .abs img {
+    width: 100%;
+    height: 100%;
+}
+section.program .module-wrapper .toggle-btn img.mobile {
+    display: none;
+}
+section.exmaples {
+    padding-left: 3rem;
+}
+section.exmaples .title {
+    font-size: 5rem;
+}
+section.exmaples > .title > div:last-child {
+    font-size: 2rem;
+}
+section.exmaples.examples-vertical {
+    --primary: #F25B92;
+
+    width: 100%;
+    box-sizing: border-box;
+}
+
+section.examples-vertical .swiper-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 420px;
+
+    margin: 24px auto 0;
+    padding-right: 26px;
+
+    box-sizing: border-box;
+}
+
+section.examples-vertical .modules-swiper {
+    width: 100%;
+    height: clamp(400px, 165vw, 800px);
+
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+section.examples-vertical .swiper-wrapper {
+    display: flex;
+}
+
+section.examples-vertical .swiper-slide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+section.examples-vertical .swiper-slide img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    object-fit: cover;
+    object-position: center;
+    border-radius: 16px;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+section.examples-vertical .swiper-pagination {
+    position: absolute;
+
+    top: 50%;
+    right: 4px;
+    bottom: auto;
+    left: auto;
+
+    width: 10px;
+    height: auto;
+
+    transform: translateY(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+}
+
+section.examples-vertical .swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+
+    margin: 0 !important;
+
+    border-radius: 20px;
+    background: #E5DCE0;
+    opacity: 1;
+
+    cursor: pointer;
+
+    transition:
+            height 0.35s ease,
+            background 0.35s ease,
+            box-shadow 0.35s ease;
+}
+section.examples-vertical .swiper-pagination-bullet-active {
+    height: 28px;
+
+    background: var(--primary);
+
+    box-shadow:
+            0 0 8px rgba(242, 91, 146, 0.45),
+            0 0 16px rgba(242, 91, 146, 0.20);
+}
+
+@media (min-width: 830px) {
+    section.examples-vertical .swiper-container {
+        max-width: 460px;
+        padding-right: 32px;
+    }
+
+    section.examples-vertical .modules-swiper {
+        height: 800px;
+    }
+
+    section.examples-vertical .swiper-slide {
+        gap: 14px;
+    }
+}
+.modules-swiper .swiper-wrapper {
+    padding-right: 10%; /* makes the 5th slide peek on the right */
+}
+
+.modules-swiper .swiper-slide img {
+    width: 100%;
+    display: block;
+}
+
+section.exmaples {
+    --primary: #F25B92;
+
+    padding: 6rem;
+
+    background-image: url("assets/images/benefit-image-2.png");
+    background-repeat: no-repeat;
+    background-position: 97.5% 5%;
+    background-size: 17.5% auto;
+
+    box-sizing: border-box;
+}
+
+section.exmaples .examples-container {
+    position: relative;
+
+    width: 100%;
+    margin: 24px auto 0;
+
+    box-sizing: border-box;
+}
+
+section.exmaples .examples-swiper {
+    width: 100%;
+    min-width: 0;
+
+    height: auto;
+    overflow: visible;
+}
+
+section.exmaples .examples-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4rem;
+
+    width: 100%;
+    height: auto;
+
+    margin: 0;
+}
+
+section.exmaples .examples-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+    height: auto;
+    min-width: 0;
+
+    box-shadow:
+            0 8px 25px rgba(242, 91, 146, 0.12),
+            inset 0 1px 2px rgba(255, 255, 255, 0.9);
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+section.exmaples .examples-card img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+    object-position: center;
+
+    border: none;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+section.exmaples .examples-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 1rem;
+
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+
+    color: #a65a77;
+
+    flex-shrink: 0;
+}
+
+section.exmaples .examples-number span {
+    display: block;
+
+    width: 24px;
+    height: 1px;
+
+    background: var(--primary);
+}
+
+section.exmaples .button {
+    display: block;
+
+    margin: 3rem auto 0 auto;
+
+    max-width: 35vw;
+}
+
+section.exmaples .examples-pagination {
+    display: none;
+}
+
+@media (max-width: 830px) {
+
+    section.exmaples {
+        padding: 3rem 1.5rem;
+
+        background-position: 97.5% 2%;
+        background-size: 25% auto;
+    }
+
+    section.exmaples .examples-container {
+        width: 100%;
+        max-width: 440px;
+
+        margin: 24px auto 0;
+        padding-right: 24px;
+    }
+
+    section.exmaples .examples-swiper {
+        width: 100%;
+
+        height: var(--examples-swiper-height, 650px);
+
+        overflow: hidden;
+    }
+
+    section.exmaples .examples-grid {
+        display: flex;
+        flex-direction: column;
+
+        gap: 0;
+
+        width: 100%;
+        height: 100%;
+    }
+
+    section.exmaples .examples-card {
+        display: flex;
+        flex-direction: column;
+
+        gap: 4px;
+
+        width: 100%;
+        height: 100%;
+
+        padding: 4px;
+
+        border: none;
+        border-radius: 18px;
+
+        box-shadow: none;
+        background: transparent;
+
+        flex-shrink: 0;
+
+        overflow: hidden;
+    }
+
+    section.exmaples .examples-card img {
+        width: 100%;
+        height: auto;
+
+        flex-shrink: 0;
+
+        object-fit: contain;
+        object-position: center;
+    }
+
+    section.exmaples .examples-card img:first-child {
+        border-radius: 14px 14px 3px 3px;
+    }
+
+    section.exmaples .examples-card img:nth-child(2) {
+        border-radius: 3px 3px 14px 14px;
+    }
+
+    section.exmaples .examples-number {
+        margin-top: auto;
+        padding: 1rem;
+
+        font-size: 1rem;
+    }
+
+    section.exmaples .examples-pagination {
+        position: absolute;
+
+        top: 50%;
+        right: 2px;
+        bottom: auto;
+        left: auto;
+
+        width: 10px;
+        height: auto;
+
+        transform: translateY(-50%);
+
+        display: flex;
+        flex-direction: column;
+
+        align-items: center;
+        justify-content: center;
+
+        gap: 10px;
+    }
+
+    section.exmaples .examples-pagination
+    .swiper-pagination-bullet {
+        display: block;
+
+        width: 7px;
+        height: 7px;
+
+        margin: 0;
+
+        border: none;
+        border-radius: 20px;
+
+        background: #dedede;
+        opacity: 1;
+
+        cursor: pointer;
+
+        flex-shrink: 0;
+
+        transition:
+                height 0.3s ease,
+                background 0.3s ease,
+                box-shadow 0.3s ease;
+    }
+
+    section.exmaples .examples-pagination
+    .swiper-pagination-bullet-active {
+        height: 28px;
+
+        background: var(--primary);
+
+        box-shadow:
+                0 0 8px rgba(242, 91, 146, 0.35);
+    }
+    section.exmaples .button {
+        width: 100%;
+        max-width: 440px;
+
+        margin: 2rem auto 0;
+
+        box-sizing: border-box;
+    }
+}
+
+@media (max-width: 400px) {
+
+    section.exmaples {
+        padding: 2.5rem 1rem;
+    }
+
+    section.exmaples .examples-container {
+        padding-right: 18px;
+    }
+
+    section.exmaples .examples-card {
+        padding: 2px;
+        gap: 4px;
+
+        border-radius: 14px;
+    }
+
+    section.exmaples .examples-card img:first-child {
+        border-radius: 10px 10px 3px 3px;
+    }
+
+    section.exmaples .examples-card img:nth-child(2) {
+        border-radius: 3px 3px 10px 10px;
+    }
+
+    section.exmaples .examples-number {
+        padding: 0.75rem;
+
+        font-size: 0.875rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    section.exmaples .examples-pagination
+    .swiper-pagination-bullet {
+        transition: none;
+    }
+}
+section.extra > .title {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+section.extra {
+    position: relative;
+}
+section.extra > div:not(.img-mobile) {
+    padding: 3rem;
+}
+section.extra > .title {
+
+}
+section.extra > .title > .inner {
+    font-size: 5rem;
+    width: 50%;
+}
+section.extra > .title > .inner > div {
+    width: 100%;
+}
+section.extra > .title > .inner> div:first-child,
+section.extra > .title > .inner > div:last-child {
+    text-align: end;
+}
+section.extra > .content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-top: 2rem;
+}
+section.extra > .content > .row {
+    padding: 1.5rem 2rem 1rem 2rem;
+    border-top: 1px solid #C9C9C9;
+    border-bottom: 1px solid #C9C9C9;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+section.extra > .content > .row > div {
+    flex: 1;
+    display: flex;
+    gap: 1.5rem;
+}
+section.extra > .content > .row .text {
+    font-size: .9rem;
+    line-height: 120%;
+}
+section.extra > .content > .row img {
+    width: 1.2rem;
+    min-width: 1.2rem;
+    height: 1.2rem;
+}
+section.extra > .title .abs {
+    position: absolute;
+    height: auto;
+    width: 50%;
+    left: 0;
+    top: 0;
+}
+section.extra > .title .abs img {
+    width: 100%;
+    height: 100%;
+}
+section.extra > .img-mobile {
+    display: none;
+}
+section.tariffs {
+    padding: 3rem;
+}
+section.tariffs > .title {
+    font-size: 5rem;
+}
+.item.hidden {
+    opacity: 0;
+    margin-top: -.5rem;
+}
+section.tariffs > .content {
+    padding: 3rem 0;
+    justify-content: center;
+    display: flex;
+    gap: 1rem;
+}
+section.tariffs > .content > div {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #C9C9C9;
+    flex: 1;
+    justify-content: space-between;
+}
+section.tariffs > .content > div > div:not(.name) {
+    padding: 0 1rem;
+}
+section.tariffs > .content > div .name {
+    font-size: 2rem;
+    padding: 2.5rem 2rem;
+    position: relative;
+}
+section.tariffs > .content > div .name .abs {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+section.tariffs > .content > .basic .name .abs {
+    width: 10rem;
+    height: 11rem;
+}
+section.tariffs > .content > .pro .name .abs,
+section.tariffs > .content > .light .name .abs {
+    width: 12rem;
+    height: 10rem;
+}
+section.tariffs > .content > .star .name .abs {
+    width: 11rem;
+    height: 10rem;
+}
+section.tariffs > .content > div .name .abs img {
+    width: 100%;
+    height: 100%;
+}
+section.tariffs > .content > div .includes {
+    display: flex;
+    flex-direction: column;
+}
+section.tariffs > .content .includes > .description {
+    font-size: .85rem;
+    padding: 1.5rem .5rem 0 .5rem;
+    border-bottom: 1px solid #C9C9C9;
+    min-height: 150px;
+}
+section.tariffs > .content .includes > .list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem .5rem 2.5rem .5rem;
+}
+section.tariffs .includes > .list > .available,
+section.tariffs .includes > .list > .unavailable {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+section.tariffs .includes > .list > .available > .item,
+section.tariffs .includes > .list > .unavailable > .item {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+}
+section.tariffs .includes > .list > .available > .item > .dot,
+section.tariffs .includes > .list > .unavailable > .item > .dot {
+    width: 1.25rem;
+    height: 1.25rem;
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #1D1D1D;
+    color: #FFFFFF;
+    font-family: "Fixel Semibold", sans-serif;
+    font-size: .7rem;
+}
+section.tariffs .pro .available > .item:nth-last-child(-n+7) > .dot,
+section.tariffs .star .available > .item:nth-last-child(-n+5) > .dot,
+section.tariffs .light .available > .item:nth-last-child(-n+3) > .dot{
+    background-color: #F25B92;
+}
+section.tariffs .includes > .list > .available > .item > .text,
+section.tariffs .includes > .list > .unavailable > .item > .text {
+    font-size: .9rem;
+    font-family: "Fixel Regular", sans-serif;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    justify-content: center;
+}
+section.tariffs .includes > .list > .unavailable > .item > .dot {
+    transform: rotate(45deg);
+}
+section.tariffs .includes > .list > .unavailable > .item > div:not(.dot) {
+    opacity: .3;
+}
+section.tariffs .includes > .list > .unavailable > .item > div.dot {
+    background: #D7D7D7;
+    color: #1D1D1D;
+}
+section.tariffs .content .price {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+    font-size: 3rem;
+}
+section.tariffs .content .price .prev {
+    font-size: 1.5rem;
+    color: #F25B92;
+    position: relative;
+}
+section.tariffs .content .price .prev::after {
+    content: "";
+    width: 120%;
+    display: block;
+    height: 1.5px;
+    background: #F25B92;
+    transform: rotate(-15deg) translateX(-50%) translateY(-50%);
+    position: absolute;
+    top: 5%;
+    left: 50%;
+}
+section.tariffs > .content > div >div.btns {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding-bottom: 1rem;
+    padding-top: 1rem;
+}
+section.tariffs .content .btns > a {
+    width: 100%;
+    border: 1px solid #F25B92;
+    border-radius: 800px;
+    padding: 1.25rem 2rem 1.25rem 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1rem;
+}
+section.tariffs .content .btns > a img {
+    width: 1.25rem;
+    height: 1.25rem;
+    min-width: 1.25rem;
+    min-height: 1.25rem;
+}
+header > .info-top > .format > div {
+    text-align: end;
+}
+section.tariffs .content .btns a.book .text {
+    color: #F25B92;
+}
+section.benefits {
+    padding: 3rem 3rem 3rem 0;
+}
+section.benefits .container {
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 0px 0px;
+    grid-template-areas:
+    "image-1 white-1 pink-1"
+    "image-1 black-1 image-2"
+    "image-1 image-3 white-2";
+    margin-top: 3rem;
+}
+.white-1 { grid-area: white-1; }
+.pink-1 { grid-area: pink-1; }
+.black-1 { grid-area: black-1; }
+.image-2 { grid-area: image-2; }
+.image-3 { grid-area: image-3; }
+.white-2 { grid-area: white-2; }
+.image-1 { grid-area: image-1; }
+section.benefits .image-1 img,
+section.benefits .image-2 img,
+section.benefits .image-3 img {
+    width: 100%;
+    height: 100%;
+}
+section.benefits .container > div:not(.image-1):not(.image-2):not(.image-3) {
+    padding: 2rem 3rem 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+section.benefits .container > div.white-1,
+section.benefits .container > div.white-2 {
+    border: 1px solid #C9C9C9;
+}
+section.benefits .container > div .plus {
+    font-size: 2.5rem;
+}
+section.benefits .container > div .text {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+section.benefits .container > div .text > .title {
+    font-size: 2rem;
+}
+section.benefits > .title {
+    position: relative;
+}
+section.benefits > .title .inner {
+    display: flex;
+    flex-direction: column;
+    font-size: 5rem;
+    padding-left: 3rem;
+    width: fit-content;
+}
+section.benefits > .title .inner > div:last-child {
+    text-align: right;
+    padding-right: 2rem;
+}
+section.benefits > .title .abs {
+    position: absolute;
+    left: calc(50% + 10rem);
+    top: 70%;
+    width: 30rem;
+    height: 30rem;
+    transform: translate(-50%, -50%);
+}
+section.program .module-wrapper > .header .title br.mobile {
+    display: block;
+}
+section.benefits > .title .abs img {
+    width: 100%;
+    height: 100%;
+}
+section.qa {
+    padding: 5rem 3rem;
+    background-image: url(assets/images/author-bg.webp);
+    background-repeat: no-repeat;
+    background-position: 0 35vw;
+    background-size: 100% 100%;
+}
+section.qa .title {
+    font-size: 5rem;
+    text-align: center;
+}
+section.qa .content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+section.author .content .author-text br.mobile {
+    display: none;
+}
+section.qa .content > .question-wrapper {
+    display: flex;
+    width: fit-content;
+    margin: -3rem auto 0 auto;
+    gap: 2rem;
+}
+section.qa .content > .question-wrapper .left {
+    align-self: center;
+}
+section.qa .content > .question-wrapper .right {
+    align-self: flex-end;
+    padding-bottom: 2rem;
+}
+section.qa .content > .question-wrapper .center {
+    flex: 2;
+}
+section.qa .content > .question-wrapper .center img {
+    width: 100%;
+    height: 100%;
+}
+section.qa .content > .help-text {
+    margin: auto;
+    font-size: 2rem;
+}
+section.qa .content > .help-btn {
+    width: fit-content;
+    border-radius: 800px;
+    padding: 1.75rem 7.5rem;
+    display: flex;
+    margin: auto;
+    gap: 1rem;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+section.qa .content > .text-bottom {
+    font-size: 2rem;
+    text-align: center;
+    margin-top: 1rem;
+}
+footer {
+    padding: 7.5rem 3rem 0 3rem;
+    display: flex;
+    flex-direction: column;
+}
+footer .icon-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+footer .icon-wrapper a {
+    width: 2.75rem;
+    height: 2.75rem;
+}
+footer .icon-wrapper a img {
+    width: 100%;
+    height: 100%;
+}
+footer .links {
+    padding-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+footer .links > a {
+    color: #A0A0A0;
+    position: relative;
+    z-index: 1000;
+}
+footer .beauty-text {
+    font-size: calc(100vw / 4.35);
+    text-align: center;
+    margin-bottom: calc((100vw / 4) / 4 * -1);
+    margin-top: -2rem;
+}
+section.qa .help-btn .text {
+    display: flex;
+    align-items: center;
+}
+section.author .content .author-text .abs-mobile {
+    display: none;
+}
+section.after .img-mobile {
+    display: none;
+}
+section.tariffs .includes > .list > .available > .item > .text .list >div,
+section.tariffs .includes > .list > .unavailable > .item > .text .list> div {
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+}
+section.tariffs .includes > .list > .available > .item > .text .list .dot-round,
+section.tariffs .includes > .list > .unavailable > .item > .text .list .dot-round {
+    width: .4rem;
+    height: .4rem;
+    min-width: .4rem;
+    border-radius: 50%;
+    background: #1D1D1D;
+}
+
+section.tariffs .light .item > .text .list .dot-round {
+    background: #F25B92 !important;
+}
+
+@media screen and (min-width: 2560px) and (max-width: 3840px) {
+    html {
+        font-size: 24px;
+    }
+    header {
+        padding: 0 8vw;
+    }
+
+    header .button {
+        width: 25vw;
+    }
+    section.for,
+    section.exmaples {
+        padding-left: 8vw;
+        padding-right: 8vw;
+    }
+    section.for .content .item .inner .text, section.for .content .item .inner .text span {
+        font-size: 1.2rem;
+    }
+}
+@media only screen and (min-width: 1921px) and (max-width: 2559px) {
+    html {
+        font-size: 22px;
+    }
+    header {
+        padding: 0 5vw;
+    }
+    section.author {
+        padding-left: 10rem;
+    }
+}
+@media only screen and (min-width: 1441px) and (max-width: 1920px) {
+    section.personal-brand .title > .inner > .abs {
+        left: 68%;
+    }
+    section.personal-brand .title > .inner > .abs img {
+        height: 25rem;
+    }
+    section.personal-brand .content {
+        margin-top: 4rem;
+    }
+    section.author {
+        padding-left: 7rem;
+    }
+    section.after .right > .wrapper > .after-row {
+        padding: 2rem 2rem 2rem 1.5rem;
+    }
+}
+@media only screen and (min-width: 1601px) and (max-width: 1920px) {
+    section.after .right > .wrapper > .after-row {
+        gap: 2rem;
+    }
+    section.program > .content {
+        padding: 0 20%;
+    }
+    section.program > .abs {
+        right: -5rem;
+    }
+}
+@media only screen and (min-width: 1240px) and (max-width: 1600px) {
+    html {
+        font-size: 18px;
+    }
+    header > .offer > .button,
+    section.personal-brand .button,
+    section.author .button,
+    section.program .button,
+    section.benefits .button {
+        height: 8rem;
+    }
+    header > .offer > .button {
+        flex: 2.25;
+    }
+    section.after .right > .wrapper > .after-row {
+        gap: 2rem;
+    }
+    section.program > .content {
+        padding: 0 20%;
+        position: relative;
+        z-index: 1;
+    }
+    section.program > .abs {
+        right: -5rem;
+        z-index: -1;
+    }
+    section.program .details > .bottom > .results {
+        padding: 2rem 3.5rem 1.5rem 3rem;
+    }
+    section.extra > .title > .inner {
+        font-size: 4rem;
+    }
+    section.extra > .title .abs {
+        width: 55%;
+    }
+}
+@media only screen and (min-width: 1240px) and (max-width: 1440px) {
+    section.author {
+        padding-left: 2rem;
+    }
+    section.author .left > .author-text .about {
+        font-size: 1.15rem;
+    }
+    section.after .content {
+        justify-content: space-between;
+        gap: 0;
+    }
+    section.author > .content .left {
+        gap: 2rem;
+    }
+    section.after .right > .wrapper > .after-row {
+        padding: 1.5rem 1rem 1.5rem 1.5rem;
+    }
+    section.after > .content > .left {
+        width: 35%;
+    }
+    section.after > .content > .right {
+        width: 65%;
+    }
+    section.qa {
+        padding: 5rem 10rem;
+    }
+    section.qa .content > .help-btn {
+        padding: 1.25rem 5rem;
+    }
+}
+@media only screen and (min-width: 830px) and (max-width: 1340px) {
+    section.tariffs > .content {
+        flex-wrap: wrap;
+    }
+    section.tariffs > .content > div {
+        width: calc(50% - 1rem);
+        flex: none;
+    }
+    section.tariffs > .content .includes > .description {
+        font-size: 1rem;
+    }
+}
+@media only screen and (min-width: 1024px) and (max-width: 1239px) {
+    html {
+        font-size: 16px;
+    }
+    header > .offer > .button,
+    section.personal-brand .button,
+    section.author .button,
+    section.program .button,
+    section.benefits .button {
+        height: 7.5rem;
+    }
+    header > .offer > .button {
+        flex: 2.5;
+    }
+    header > .offer .offer-text {
+        font-size: 1.4rem;
+    }
+    header > .offer > .button > span,
+    section.author .button > span,
+    section.program .button > span,
+    section.benefits .button > span{
+        padding-top: 2.5rem;
+    }
+    section.author {
+        padding-left: 1rem;
+    }
+    section.author > .content .left {
+        width: 50%;
+        gap: 2rem;
+    }
+    section.author > .content .right img {
+        width: 110%;
+        margin-left: -10%;
+    }
+    section.after {
+        padding: 3rem 3rem 3rem 0;
+    }
+    section.after > .content {
+        gap: 0;
+    }
+    section.after > .content > .right {
+        width: 70%;
+    }
+    section.after > .content > .left img {
+        width: 120%;
+    }
+    section.after .right > .wrapper > .after-row {
+        padding: 1.5rem 1rem 1.5rem 1.5rem;
+    }
+    section.after > .content > .left {
+        width: 30%;
+        height: fit-content;
+        margin-left: -2.5%;
+    }
+    section.after .right > .wrapper > .after-row {
+        gap: 1rem;
+    }
+    section.extra > .title > .inner {
+        font-size: 3.5rem;
+    }
+    section.extra > .title .abs {
+        width: 55%;
+    }
+    section.extra > .content > .row {
+        padding: 1.5rem 1.25rem 1rem 1.25rem;
+    }
+    section.benefits .container > div .text > .title {
+        font-size: 1.5rem;
+    }
+    section.benefits .container > div .text > .description {
+        font-size: .9rem;
+    }
+    section.for .content .item {
+        width: 85%;
+    }
+}
+@media only screen and (max-width: 1239px) {
+    section.program > .content {
+        padding: 0 10%;
+        position: relative;
+        z-index: 1;
+    }
+    section.program > .abs {
+        right: -8rem;
+        top: -4rem;
+        z-index: -1;
+    }
+    section.program .details > .bottom > .results {
+        padding: 2rem 3.5rem 1.5rem 3rem;
+    }
+    section.tariffs {
+        padding: 3rem 1rem;
+    }
+    section.tariffs > .content .includes > .description {
+        min-height: 120px;
+    }
+    section.tariffs .content .btns > a {
+        font-size: .9rem;
+    }
+    section.qa {
+        padding: 4rem 5rem;
+    }
+    section.qa .content > .help-btn {
+        padding: 1.25rem 5rem;
+    }
+    section.qa .content > .question-wrapper .right,
+    section.qa .content > .question-wrapper .left {
+        font-size: 1.1rem;
+    }
+    section.qa .content > .question-wrapper {
+        gap: 1rem;
+    }
+}
+@media only screen and (min-width: 830px) and (max-width: 1023px) {
+    html {
+        font-size: 14px;
+    }
+    header > .offer .offer-text {
+        font-size: 1.4rem;
+    }
+    header > .offer > .button,
+    section.personal-brand .button,
+    section.author .button,
+    section.program .button,
+    section.benefits .button {
+        height: 7.5rem;
+    }
+    header > .offer > .button {
+        flex: 2.5;
+    }
+    section.exmaples .button {
+        width: 50vw;
+    }
+    section.for .content .item {
+        width: 95%;
+    }
+    section.exmaples {
+        padding: 2rem 3rem;
+    }
+    header .button, section.exmaples .button {
+        padding: 1.25rem 1rem;
+    }
+    section.author {
+        padding-left: 1rem;
+    }
+    section.author > .content .left {
+        width: 60%;
+        gap: 2rem;
+    }
+    section.author > .content .right img {
+        width: 130%;
+        margin-left: -20%;
+    }
+    section.author .button {
+        align-self: center;
+    }
+    section.author .left > .achievements .text,
+    section.author .left > .achievements .num {
+        font-size: .9rem;
+    }
+    section.author .left > .achievements {
+        gap: 1.5rem 1rem;
+    }
+    section.after {
+        padding: 3rem 1.5rem 3rem 0;
+    }
+    section.after > .content {
+        gap: 0;
+    }
+    section.after > .content > .right {
+        width: 70%;
+    }
+    section.after > .content > .left img {
+        width: 130%;
+    }
+    section.after .right > .wrapper > .after-row {
+        padding: 1rem 1rem 1rem 1rem;
+    }
+    section.after > .content > .left {
+        width: 30%;
+        height: fit-content;
+        margin-left: -5%;
+    }
+    section.after .right > .wrapper > .after-row {
+        gap: 1rem;
+    }
+    section.extra > .title > .inner {
+        font-size: 3rem;
+    }
+    section.extra > .title .abs {
+        width: 49%;
+        left: 0;
+        top: -1.5rem;
+    }
+    section.extra > .content > .row .text br {
+        display: none;
+    }
+    section.benefits {
+        padding: 3rem 1rem 3rem 0;
+    }
+    section.benefits .container > div .text > .title {
+        font-size: 1.5rem;
+    }
+    section.benefits .container > div .text > .description {
+        font-size: .9rem;
+    }
+    section.benefits > .title .abs {
+        left: calc(70% + 10rem);
+    }
+}
+@media only screen and (min-width: 830px) and (max-width: 940px) {
+    section.extra > .title .abs {
+        width: 45%;
+        left: 0;
+        top: 1.5rem;
+    }
+    section.tariffs .content .btns > a {
+        padding: 1.15rem 1rem 1.15rem 1rem;
+    }
+}
+@media only screen and (max-width: 829px) {
+    html {
+        font-size: 16px;
+    }
+    header {
+        flex-direction: column;
+        padding-top: 1.5rem;
+    }
+    header .title-wrapper .logo {
+        width: 40%;
+    }
+    header .title-wrapper {
+        gap: 1rem;
+    }
+    header .title > div.marquee-text {
+        font-size: 3rem;
+        line-height: 1;
+        position: relative;
+        z-index: 5;
+        margin-top: -.5rem;
+    }
+    header .left .button {
+        display: none;
+    }
+    header .right .button {
+        display: block;
+    }
+    header .right img {
+        margin-top: -4.5rem;
+        position: relative;
+        z-index: 1;
+    }
+    header .right .pre {
+        min-width: 65%;
+        margin-top: -4rem;
+    }
+    header .button {
+        width: 80%;
+        padding: 1.25rem 1rem;
+    }
+    section.personal-brand {
+        background-position: -70% 0;
+        background-repeat: no-repeat;
+        background-size: 70% 70%;
+    }
+    section.personal-brand .button,
+    section.author .button,
+    section.program .button,
+    section.benefits .button {
+        max-width: 450px;
+        height: 7rem;
+    }
+    section.personal-brand .button > span,
+    section.author .button > span,
+    section.program .button > span,
+    section.benefits .button > span {
+        padding-top: 2rem;
+    }
+    br.mobile {
+        display: block;
+    }
+    header > .info-top > .start-date {
+        text-align: center;
+    }
+
+    section.author {
+        overflow: hidden;
+        padding: 3rem;
+        background: none;
+    }
+    section.author .content .right {
+        display: none;
+    }
+    section.author .content .left {
+        width: 100%;
+        align-items: center;
+        gap: 2rem;
+    }
+    section.author .content {
+        background-image: url("assets/images/author-bg.webp");
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: 50% 0;
+    }
+    section.author .content .left .author-text {
+        position: relative;
+    }
+    section.author .content .author-text .abs-mobile {
+        display: block;
+        position: absolute;
+        width: 10rem;
+        height: 10rem;
+        top: -3rem;
+        left: calc(100% - 6rem);
+        transform: translateX(-50%);
+    }
+    section.author .button {
+        align-self: center !important;
+    }
+    section.author .button:first-child {
+        margin-right: 0;
+    }
+    section.after .img-mobile {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+    section.after .img-mobile img {
+        width: 100%;
+        margin-top: -3rem;
+    }
+    section.author .content .author-text .abs-mobile img {
+        width: 100%;
+        height: 100%;
+    }
+    section.exmaples-shorts .title > div:first-child {
+        font-size: 3.5rem;
+    }
+    section.author .content .left .img-mobile {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        margin-bottom: -2rem;
+    }
+    section.author .content .left .img-mobile img {
+        width: 80%;
+    }
+    section.author .left > .nums > div > div:first-child {
+        font-size: 2rem;
+        text-align: center;
+    }
+    section.author .left > .nums > div > div:last-child {
+        font-size: 1.25rem;
+        text-align: center;
+    }
+    section.author .left > .nums {
+        gap: 4rem;
+    }
+    section.author .left > .achievements .text,
+    section.author .left > .achievements .num {
+        font-size: 1.05rem;
+    }
+    section.author .button {
+        align-self: center;
+    }
+    section.after .left {
+        display: none;
+    }
+    section.after .content > .right {
+        width: 100%;
+    }
+    section.after .right > .wrapper {
+        gap: 0;
+    }
+    section.after {
+        padding: 3rem 0 0 0;
+    }
+    section.after .right > .wrapper > .after-row:not(:nth-child(2)) {
+        border: none;
+    }
+    section.after .right .after-row {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+    }
+    section.after .right > .wrapper > .after-row {
+        gap: 1.5rem;
+        padding: 1rem 2rem 1rem 2rem;
+    }
+    section.after .after-row > .after-item {
+        padding: 2rem 3rem 2rem 2rem;
+    }
+    body > main > section.after > div.content > div.right > div > div:nth-child(3) {
+        padding-top: 0;
+    }
+    body > main > section.after > div.content > div.right > div > div:nth-child(1) {
+        padding-bottom: 0;
+    }
+    body > main > section.after > div.content > div.right > div > div:nth-child(2) > div:nth-child(2) {
+        padding-bottom: 2rem;
+    }
+    body > main > section.after > div.content > div.right > div > div:nth-child(3) {
+        gap: 0;
+    }
+    body > main > section.after > div.content > div.right > div > div:nth-child(3) > div:nth-child(1) {
+        border-top: 1px solid #C9C9C9;
+    }
+    section.after .after-row:nth-child(2) > .after-item:last-child {
+        background: #F25B92;
+    }
+    section.after .after-row:nth-child(2) > .after-item:last-child .text > div {
+        color: white;
+    }
+    section.after .after-row:first-child > .after-item:last-child {
+        background: rgba(255, 208, 225, 0.46);
+    }
+    section.after .after-item .text {
+        padding-top: 1rem;
+    }
+    section.after .after-item .img {
+        width: 4rem;
+        height: 4rem;
+        min-width: 4rem;
+    }
+    section.after .after-item .text > div {
+        font-size: 1.15rem;
+    }
+    section.after .after-item .text > div:first-child {
+        font-size: 1.25rem;
+    }
+    section.after .after-row:nth-child(2) > .after-item:last-child img.mobile {
+        display: block;
+    }
+    section.after .after-row:nth-child(2) > .after-item:last-child img:not(.mobile) {
+        display: none;
+    }
+    section.after .title > div {
+        font-size: 4.5rem;
+    }
+    section.program > .content {
+        padding: 0 5%;
+    }
+    section.program .module-wrapper > .header .num {
+        white-space: nowrap;
+    }
+    section.program > .abs {
+        display: none;
+    }
+    section.program .module-wrapper > .header .num {
+        font-size: 1.2rem;
+    }
+    section.program .module-wrapper > .header .title {
+        font-size: 1rem;
+    }
+    section.program .details > .top > .left > div:first-child, section.program .details > .top > .right > div:first-child {
+        font-size: 1.1rem;
+    }
+    section.program .module-wrapper > .details > .top {
+        gap: 1.5rem;
+        flex-direction: column;
+    }
+    section.program .details > .top > .left,
+    section.program .details > .top > .right {
+        width: 100%;
+    }
+    section.program .details > .bottom > .results {
+        display: flex;
+        gap: 1rem;
+        flex-direction: column;
+        padding: 2rem 3rem 1.5rem 3rem;
+    }
+    section.program .module-wrapper > .header .title br:not(.mobile) {
+        display: none;
+    }
+    section.program .module-wrapper .toggle-btn {
+        width: 3rem;
+        height: 3rem;
+        min-width: 3rem;
+        background: #1D1D1D;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    section.program .module-wrapper .toggle-btn img.mobile {
+        display: block;
+    }
+    section.program .module-wrapper .toggle-btn img:not(.mobile) {
+        display: none;
+    }
+    section.program .module-wrapper .toggle-btn img {
+        width: 1rem;
+        height: 1rem;
+    }
+    section.program .module-wrapper:first-child .toggle-btn {
+        background: #F25B92;
+    }
+    section.program .title > div:first-child {
+        padding-left: 7rem;
+    }
+    section.extra > .title > .inner {
+        font-size: 3rem;
+    }
+    section.extra > .title > .inner {
+        width: 80%;
+    }
+    section.extra > .title .abs {
+        width: 50%;
+        top: 7rem;
+    }
+    section.extra > .title > .inner > div:nth-child(2),
+    section.extra > .title > .inner > div:nth-child(3) {
+        text-align: center;
+    }
+    section.extra > .content > .row {
+        flex-wrap: wrap;
+        padding: 0;
+        border: none;
+    }
+    section.extra > .content > .row:first-child > div:nth-child(2) {
+        order: 1;
+    }
+    section.extra > .content > .row > div {
+        width: calc(50% - 1rem);
+        flex: auto;
+        order: 2;
+    }
+    section.extra > .content > .row > div .text {
+        padding-top: 1px;
+    }
+    section.extra > .content > .row > div span {
+        font-family: "Fixel Semibold", sans-serif;
+    }
+    section.extra > .content > .row img {
+        width: .8rem;
+        min-width: .8rem;
+        height: .8rem;
+    }
+    section.extra > .img-mobile {
+        width: 100%;
+        display: block;
+        margin-top: -45%;
+    }
+    section.extra > .img-mobile img {
+        width: 100%;
+    }
+    section.tariffs {
+        padding: 3rem 10vw;
+    }
+    section.tariffs > .content {
+        flex-direction: column;
+        gap: 3rem;
+        padding-top: 1rem;
+    }
+    section.tariffs > .content .includes > .description {
+        min-height: auto;
+        padding-bottom: 1.5rem;
+    }
+    section.benefits {
+        padding: 3rem 1rem;
+    }
+    section.benefits .container {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        grid-template-areas:
+        "white-1 pink-1"
+        "black-1 image-2"
+        "image-3 white-2";
+        margin-top: 3rem;
+    }
+    header > .abs {
+        display: none;
+    }
+    section.benefits .container .image-1{
+        display: none;
+    }
+    section.benefits .container > div:not(.image-1):not(.image-2):not(.image-3) {
+        padding: 1.5rem 2.5rem 2rem 1.5rem;
+    }
+    section.benefits .container > div .text > .title {
+        font-size: 1.5rem;
+    }
+    section.benefits .container > div .text > .description {
+        font-size: .9rem;
+    }
+    section.benefits > .title .inner {
+        font-size: 3.5rem;
+    }
+    section.benefits > .title .abs {
+        left: 25%;
+        top: 120%;
+        width: 15rem;
+        height: 15rem;
+        transform: translate(-50%, -50%);
+    }
+    section.qa .content > .question-wrapper {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    section.program .details > .top .item .num {
+        width: 1.25rem;
+        height: 1.25rem;
+        min-width: 1.25rem;
+        min-height: 1.25rem;
+        font-size: .85rem;
+    }
+    section.program .details > .top .item .text {
+        font-size: 1rem;
+    }
+    section.qa .content > .question-wrapper > div {
+        order: 2;
+        width: 50%;
+    }
+    section.qa .content > .question-wrapper > div br {
+        display: none;
+    }
+    section.qa .content > .question-wrapper > .center {
+        order: 1;
+        max-width: 450px;
+    }
+    section.qa .content > .question-wrapper > .left {
+        align-self: baseline;
+    }
+    section.qa .content > .question-wrapper > .right {
+        align-self: flex-end;
+        font-family: "Fixel Semibold", sans-serif;
+    }
+    section.qa .content > .help-btn {
+        padding: 1.75rem 7.5rem;
+    }
+    section.qa .content > .help-btn .text {
+        font-size: 1.75rem;
+    }
+    section.qa .content > .text-bottom br {
+        display: none;
+    }
+    section.qa .content > .text-bottom span:last-child {
+        font-family: "Fixel Semibold", sans-serif;
+    }
+    section.qa .content > .text-bottom span:first-child {
+        display: block;
+        text-align: end;
+    }
+    section.personal-brand .inner .benefit .text {
+        font-size: 1.1rem;
+        line-height: 120%;
+    }
+    section.qa {
+        padding: 4rem 3rem;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+    }
+
+    section.qa .title {
+        font-size: 4rem;
+    }
+    header > .title-wrapper > .title-offer {
+        padding-top: 1rem;
+    }
+    header > .title-wrapper > .title-offer br {
+        display: none;
+    }
+    header > .offer > .button {
+        margin-bottom: 2rem;
+    }
+    section.for {
+        padding: 2rem 1rem;
+    }
+    section.for .content .item {
+        width: 100%;
+        padding: 1rem;
+    }
+    section.for .content .item img {
+        width: 30%;
+    }
+    section.for .content .item .inner .text, section.for .content .item .inner .text span {
+        font-size: 1rem;
+    }
+    section.for .content .item .inner .text br:not(.mobile) {
+        display: none;
+    }
+    section.for .title,
+    section.exmaples .title {
+        font-size: 3rem;
+    }
+    section.for .title br.mobile {
+        display: none;
+    }
+    section.for .content .item .main img {
+        width: 6.5rem;
+        position: absolute;
+        left: -2rem;
+    }
+    section.for .content .item .main div {
+        font-size: 1.35rem;
+    }
+
+}
+@media only screen and (max-width: 600px) {
+    section.extra > .content > .row > div .text br {
+        display: none;
+    }
+    header .right img {
+        width: 100%;
+    }
+    header .title > div.marquee-text {
+        font-size: 2.75rem;
+    }
+    header .title-wrapper .logo {
+        width: 50%;
+    }
+    section.for {
+        padding: 2rem 10px;
+    }
+    section.for .content .item {
+        gap: 1.25rem;
+        padding: .75rem;
+    }
+    section.for .content .item .inner .text, section.for .content .item .inner .text span {
+        font-size: .9rem;
+    }
+    section.personal-brand {
+        background-position: -30% 0;
+        background-repeat: no-repeat;
+        background-size: 80% 60%;
+    }
+    section.program .module-wrapper .toggle-btn {
+        width: 2.75rem;
+        height: 2.75rem;
+        min-width: 2.75rem;
+    }
+    section.author .button,
+    section.program .button,
+    section.benefits .button {
+        width: 80vw;
+    }
+    section.author,
+    section.author .left > .author-text {
+        padding: 3rem 2rem;
+    }
+    section.author .left > .author-text {
+        padding: 2rem;
+    }
+    section.author .content .left .img-mobile img {
+        width: 100%;
+    }
+    section.author .left > .author-text .about {
+        font-size: 1.4rem;
+    }
+    section.author .left > .achievements {
+        flex-direction: column;
+        width: 100%;
+    }
+    section.author .left > .achievements > div {
+        width: 100%;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    section.author .content .author-text br.mobile {
+        display: block;
+    }
+    section.author .left > .achievements > div br {
+        display: none;
+    }
+    section.after .right > .wrapper > .after-row {
+        padding: 1rem .5rem;
+        gap: 1rem;
+    }
+    section.after .after-row > .after-item {
+        padding: 1rem;
+    }
+    section.after .title > div {
+        font-size: 4rem;
+    }
+    section.after .title > div:last-child {
+        margin: 0;
+        text-align: end;
+    }
+    section.program > .content {
+        padding: 0 1rem;
+    }
+    section.program .title > div:first-child {
+        padding-left: 4rem;
+    }
+    section.program .title > div {
+        font-size: 4rem;
+    }
+    section.exmaples > .title > div:last-child {
+        font-size: 1.5rem;
+    }
+    body > main > section.qa > div.content > div.question-wrapper > div.left.fixel-regular {
+        width: 80%;
+    }
+    section.exmaples > .title {
+        font-size: 4rem;
+    }
+    section.exmaples {
+        padding-left: 1rem;
+    }
+    section.exmaples-shorts .title > div:first-child {
+        font-size: 3rem;
+    }
+    section.exmaples > .title > div:last-child {
+        font-size: 2rem;
+    }
+    .swiper-button-next, .swiper-button-prev {
+        width: 4rem;
+        height: 4rem;
+        min-width: 4rem;
+        min-height: 4rem;
+    }
+    .swiper-button-next img, .swiper-button-prev img {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+    .swiper-navigation {
+        gap: .5rem;
+    }
+    section.extra > div:not(.img-mobile) {
+        padding: 3rem 1rem;
+    }
+    section.extra > .title > .inner {
+        width: 100%;
+    }
+    section.extra > .title > .inner> div:first-child {
+        text-align: left;
+    }
+    section.extra > .title > .inner> div:not(:first-child) {
+        text-align: end;
+    }
+    section.extra > .title .abs {
+        top: 12rem;
+    }
+    section.benefits .container {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(6, 1fr);
+        grid-template-areas:
+        "white-1"
+        "pink-1"
+        "image-2"
+        "black-1"
+        "white-2"
+        "image-3";
+        margin-top: 3rem;
+    }
+    section.benefits .container > div .text > .title {
+        font-size: 2rem;
+    }
+    section.benefits .container > div .text > .description {
+        font-size: 1rem;
+    }
+    section.benefits > .title .abs {
+        display: none;
+    }
+    section.benefits > .title .inner {
+        padding-left: 0;
+        width: 100%;
+        align-items: center;
+    }
+    section.qa .content > .help-btn {
+        padding: 1.75rem 7.5rem;
+    }
+    section.qa .content > .help-btn .text {
+        font-size: 1.5rem;
+    }
+    footer .links {
+        gap: 1.5rem;
+    }
+    footer .icon-wrapper a {
+        width: 4rem;
+        height: 4rem;
+    }
+    footer .links > a {
+        font-size: 1.1rem;
+    }
+    footer {
+        padding: 5rem 3rem 0 3rem;
+    }
+    section.qa .content > .question-wrapper .right, section.qa .content > .question-wrapper .left {
+        font-size: 1rem;
+        line-height: 130%;
+        width: 60%;
+    }
+    section.qa .title {
+        font-size: 3.25rem;
+    }
+    section.qa .content > .question-wrapper {
+        margin-top: -2rem;
+    }
+    footer .beauty-text {
+        margin-top: 0;
+    }
+    section.qa {
+        padding: 4rem 1rem;
+    }
+    section.program .module-wrapper > .header {
+        gap: 1rem;
+    }
+}
+@media only screen and (max-width: 500px) {
+    section.personal-brand .title > .inner > .abs {
+        left: -5vw;
+    }
+    section.personal-brand .title > .inner > .abs img {
+        height: 25vw;
+    }
+    section.qa .content > .text-bottom {
+        font-size: 1.5rem;
+    }
+    section.qa .title {
+        font-size: 3rem;
+    }
+    header > div.offer {
+        padding-left: 1.5rem;
+        padding-right: 0;
+    }
+    header > div.offer > div:not(.offer-text-wrapper) {
+        padding-right: 1.5rem;
+    }
+    header > div.offer > div.offer-text-wrapper .offer-text {
+        white-space: nowrap;
+        font-size: 1.2rem;
+        padding: 1.5rem 2.5rem 1.5rem 1rem;
+    }
+    section.personal-brand {
+        background-position: -70% 0;
+        background-repeat: no-repeat;
+        background-size: 80% 50%;
+    }
+}
+@media only screen and (max-width: 480px) {
+    section.author {
+        padding: 1rem 0;
+    }
+
+    section.after .after-row > .after-item {
+        padding: 1rem;
+    }
+
+    section.author .content .left .img-mobile img {
+        width: 120%;
+    }
+
+    section.author .left > .achievements > div {
+        padding: 0 2rem;
+    }
+
+    section.after .title > div {
+        font-size: 3.25rem;
+    }
+
+    section.program .title > div {
+        font-size: 3.5rem;
+    }
+
+    section.extra > .content > .row,
+    section.extra > .content {
+        gap: 1rem;
+    }
+
+    section.tariffs {
+        padding: 3rem 1rem;
+    }
+
+    section.qa .content > .help-btn {
+        padding: 1.25rem 5rem;
+    }
+
+    section.qa .content > .help-text {
+        font-size: 1.5rem;
+        font-family: "Fixel Semibold", sans-serif;
+    }
+
+    section.after {
+        padding: 3rem .5rem;
+    }
+
+    section.program .module-wrapper .toggle-btn {
+        width: 2.5rem;
+        height: 2.5rem;
+        min-width: 2.5rem;
+    }
+
+    section.program > .content {
+        padding: 0 .5rem;
+    }
+
+    section.program .module-wrapper > .header {
+        gap: 1rem;
+    }
+
+    section.exmaples-shorts .title > div:first-child {
+        font-size: 2.5rem;
+    }
+
+    section.exmaples-shorts .title > div:last-child {
+        font-size: 2rem;
+    }
+
+    header {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    header .button,
+    header .right .pre {
+        min-width: 100%;
+    }
+
+    header .right .pre {
+        padding: 1rem 1.5rem;
+    }
+
+    header .right img {
+        margin-top: -2.5rem;
+    }
+
+    header .title-wrapper .logo {
+        width: 80%;
+    }
+
+    section.for .content .item .inner .text, section.for .content .item .inner .text span {
+        font-size: .75rem;
+    }
+
+    section.for .content .item img {
+        width: 35%;
+    }
+
+    section.for .content .item .main {
+        padding-left: 3.5rem;
+    }
+
+    section.for .content .item .inner {
+        gap: 1.5rem;
+    }
+    section.for .content .item .main div {
+        font-size: 1.25rem;
+    }
+    section.for .content .item .main img {
+        width: 5.5rem;
+    }
+}
+@media only screen and (max-width: 420px) {
+    html {
+        font-size: 14px;
+    }
+    section.author .left > .author-text .bottom {
+        font-size: 1.1rem;
+        line-height: 120%;
+    }
+    section.author .left > .achievements .text, section.author .left > .achievements .num {
+        font-size: 1.1rem;
+    }
+    header > .offer .offer-text {
+        font-size: 1.1rem;
+    }
+    section.personal-brand .title > .inner > div {
+        font-size: 3.25rem;
+    }
+    section.after .title > div {
+        font-size: 2.75rem;
+    }
+    section.after {
+        padding: 3rem 0 0 0;
+    }
+    section.after > div:not(.img-mobile) {
+        padding-left: .5rem;
+        padding-right: .5rem;
+    }
+    section.program .module-wrapper > .header {
+        gap: 1rem;
+    }
+    section.exmaples-shorts iframe {
+        width: 90%;
+        height: auto;
+    }
+    section.tariffs .disclaimer, section.tariffs .disclaimer span, section.tariffs .disclaimer a {
+        font-size: .9rem;
+    }
+}
+@media only screen and (max-width: 359px) {
+    html {
+        font-size: 12px;
+    }
+
+}
+
+
