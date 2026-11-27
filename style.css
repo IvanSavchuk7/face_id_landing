@@ -709,20 +709,12 @@ section.program > .abs img {
 section.program .module-wrapper .toggle-btn img.mobile {
     display: none;
 }
-section.exmaples {
-    padding-left: 3rem;
-}
 section.exmaples .title {
     font-size: 5rem;
+    margin-bottom: 2rem;
 }
 section.exmaples > .title > div:last-child {
     font-size: 2rem;
-}
-section.exmaples.examples-vertical {
-    --primary: #F25B92;
-
-    width: 100%;
-    box-sizing: border-box;
 }
 
 section.examples-vertical .swiper-container {
@@ -848,7 +840,7 @@ section.examples-vertical .swiper-pagination-bullet-active {
 
 section.exmaples {
     --primary: #F25B92;
-
+    background: #f25b92;
     padding: 6rem;
 
     background-image: url("assets/images/benefit-image-2.png");
@@ -866,14 +858,6 @@ section.exmaples .examples-container {
     margin: 24px auto 0;
 
     box-sizing: border-box;
-}
-
-section.exmaples .examples-swiper {
-    width: 100%;
-    min-width: 0;
-
-    height: auto;
-    overflow: visible;
 }
 
 section.exmaples .examples-grid {
@@ -897,7 +881,7 @@ section.exmaples .examples-card {
     width: 100%;
     height: auto;
     min-width: 0;
-
+    background: #FFFFFF;
     box-shadow:
             0 8px 25px rgba(242, 91, 146, 0.12),
             inset 0 1px 2px rgba(255, 255, 255, 0.9);
@@ -979,20 +963,11 @@ section.exmaples .examples-pagination {
         padding-right: 24px;
     }
 
-    section.exmaples .examples-swiper {
-        width: 100%;
-
-        height: var(--examples-swiper-height, 650px);
-
-        overflow: hidden;
-    }
-
     section.exmaples .examples-grid {
         display: flex;
         flex-direction: column;
 
-        gap: 0;
-
+        gap: 2.5rem;
         width: 100%;
         height: 100%;
     }
@@ -1009,13 +984,9 @@ section.exmaples .examples-pagination {
         padding: 4px;
 
         border: none;
-        border-radius: 18px;
 
         box-shadow: none;
-        background: transparent;
-
         flex-shrink: 0;
-
         overflow: hidden;
     }
 
@@ -1027,14 +998,6 @@ section.exmaples .examples-pagination {
 
         object-fit: contain;
         object-position: center;
-    }
-
-    section.exmaples .examples-card img:first-child {
-        border-radius: 14px 14px 3px 3px;
-    }
-
-    section.exmaples .examples-card img:nth-child(2) {
-        border-radius: 3px 3px 14px 14px;
     }
 
     section.exmaples .examples-number {
@@ -1124,29 +1087,13 @@ section.exmaples .examples-pagination {
         padding: 2px;
         gap: 4px;
 
-        border-radius: 14px;
     }
 
-    section.exmaples .examples-card img:first-child {
-        border-radius: 10px 10px 3px 3px;
-    }
-
-    section.exmaples .examples-card img:nth-child(2) {
-        border-radius: 3px 3px 10px 10px;
-    }
 
     section.exmaples .examples-number {
         padding: 0.75rem;
 
         font-size: 0.875rem;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    section.exmaples .examples-pagination
-    .swiper-pagination-bullet {
-        transition: none;
     }
 }
 section.extra > .title {
@@ -1954,7 +1901,13 @@ section.tariffs .light .item > .text .list .dot-round {
     }
     header {
         flex-direction: column;
-        padding-top: 1.5rem;
+        padding-top: 1rem;
+    }
+    header .right .pre {
+        font-size: 1.1rem;
+    }
+    header .right .pre span {
+        font-size: 1.3rem;
     }
     header .title-wrapper .logo {
         width: 40%;
@@ -2034,6 +1987,10 @@ section.tariffs .light .item > .text .list .dot-round {
     }
     section.author .content .left .author-text {
         position: relative;
+    }
+    section.exmaples {
+        background-position: 100% 0;
+        padding: 3rem 15vw;
     }
     section.author .content .author-text .abs-mobile {
         display: block;
@@ -2433,390 +2390,460 @@ section.tariffs .light .item > .text .list .dot-round {
     section.extra > .content > .row > div .text br {
         display: none;
     }
+
     header .right img {
         width: 100%;
     }
+
     header .title > div.marquee-text {
         font-size: 2.75rem;
     }
+
     header .title-wrapper .logo {
         width: 50%;
     }
+
     section.for {
         padding: 2rem 10px;
     }
+
     section.for .content .item {
         gap: 1.25rem;
         padding: .75rem;
     }
+
     section.for .content .item .inner .text, section.for .content .item .inner .text span {
         font-size: .9rem;
     }
+
     section.personal-brand {
         background-position: -30% 0;
         background-repeat: no-repeat;
         background-size: 80% 60%;
     }
+
     section.program .module-wrapper .toggle-btn {
         width: 2.75rem;
         height: 2.75rem;
         min-width: 2.75rem;
     }
+
     section.author .button,
     section.program .button,
     section.benefits .button {
         width: 80vw;
     }
+
     section.author,
     section.author .left > .author-text {
         padding: 3rem 2rem;
     }
+
     section.author .left > .author-text {
         padding: 2rem;
     }
+
     section.author .content .left .img-mobile img {
         width: 100%;
     }
+
     section.author .left > .author-text .about {
         font-size: 1.4rem;
     }
+
     section.author .left > .achievements {
         flex-direction: column;
         width: 100%;
     }
+
     section.author .left > .achievements > div {
         width: 100%;
         padding-left: 1rem;
         padding-right: 1rem;
     }
+
     section.author .content .author-text br.mobile {
         display: block;
     }
+
     section.author .left > .achievements > div br {
         display: none;
     }
+
     section.after .right > .wrapper > .after-row {
         padding: 1rem .5rem;
         gap: 1rem;
     }
+
     section.after .after-row > .after-item {
         padding: 1rem;
     }
+
     section.after .title > div {
         font-size: 4rem;
     }
+
     section.after .title > div:last-child {
         margin: 0;
         text-align: end;
     }
+
     section.program > .content {
         padding: 0 1rem;
     }
-    section.program .title > div:first-child {
-        padding-left: 4rem;
-    }
+
     section.program .title > div {
         font-size: 4rem;
     }
-    section.exmaples > .title > div:last-child {
-        font-size: 1.5rem;
+
+    header .right img {
+        margin-top: -3.25rem;
     }
+
     body > main > section.qa > div.content > div.question-wrapper > div.left.fixel-regular {
         width: 80%;
     }
+
     section.exmaples > .title {
         font-size: 4rem;
-    }
-    section.exmaples {
-        padding-left: 1rem;
-    }
-    section.exmaples-shorts .title > div:first-child {
-        font-size: 3rem;
-    }
-    section.exmaples > .title > div:last-child {
-        font-size: 2rem;
-    }
-    .swiper-button-next, .swiper-button-prev {
-        width: 4rem;
-        height: 4rem;
-        min-width: 4rem;
-        min-height: 4rem;
-    }
-    .swiper-button-next img, .swiper-button-prev img {
-        width: 1.5rem;
-        height: 1.5rem;
-    }
-    .swiper-navigation {
-        gap: .5rem;
-    }
-    section.extra > div:not(.img-mobile) {
-        padding: 3rem 1rem;
-    }
-    section.extra > .title > .inner {
-        width: 100%;
-    }
-    section.extra > .title > .inner> div:first-child {
-        text-align: left;
-    }
-    section.extra > .title > .inner> div:not(:first-child) {
-        text-align: end;
-    }
-    section.extra > .title .abs {
-        top: 12rem;
-    }
-    section.benefits .container {
-        grid-template-columns: 1fr;
-        grid-template-rows: repeat(6, 1fr);
-        grid-template-areas:
+
+        section.exmaples > .title > div:last-child {
+            font-size: 2rem;
+        }
+
+        .swiper-button-next, .swiper-button-prev {
+            width: 4rem;
+            height: 4rem;
+            min-width: 4rem;
+            min-height: 4rem;
+        }
+
+        .swiper-button-next img, .swiper-button-prev img {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .swiper-navigation {
+            gap: .5rem;
+        }
+
+        section.extra > div:not(.img-mobile) {
+            padding: 3rem 1rem;
+        }
+
+        section.extra > .title > .inner {
+            width: 100%;
+        }
+
+        section.extra > .title > .inner > div:first-child {
+            text-align: left;
+        }
+
+        section.extra > .title > .inner > div:not(:first-child) {
+            text-align: end;
+        }
+
+        section.extra > .title .abs {
+            top: 12rem;
+        }
+
+        section.benefits .container {
+            grid-template-columns: 1fr;
+            grid-template-rows: repeat(6, 1fr);
+            grid-template-areas:
         "white-1"
         "pink-1"
         "image-2"
         "black-1"
         "white-2"
         "image-3";
-        margin-top: 3rem;
-    }
-    section.benefits .container > div .text > .title {
-        font-size: 2rem;
-    }
-    section.benefits .container > div .text > .description {
-        font-size: 1rem;
-    }
-    section.benefits > .title .abs {
-        display: none;
-    }
-    section.benefits > .title .inner {
-        padding-left: 0;
-        width: 100%;
-        align-items: center;
-    }
-    section.qa .content > .help-btn {
-        padding: 1.75rem 7.5rem;
-    }
-    section.qa .content > .help-btn .text {
-        font-size: 1.5rem;
-    }
-    footer .links {
-        gap: 1.5rem;
-    }
-    footer .icon-wrapper a {
-        width: 4rem;
-        height: 4rem;
-    }
-    footer .links > a {
-        font-size: 1.1rem;
-    }
-    footer {
-        padding: 5rem 3rem 0 3rem;
-    }
-    section.qa .content > .question-wrapper .right, section.qa .content > .question-wrapper .left {
-        font-size: 1rem;
-        line-height: 130%;
-        width: 60%;
-    }
-    section.qa .title {
-        font-size: 3.25rem;
-    }
-    section.qa .content > .question-wrapper {
-        margin-top: -2rem;
-    }
-    footer .beauty-text {
-        margin-top: 0;
-    }
-    section.qa {
-        padding: 4rem 1rem;
-    }
-    section.program .module-wrapper > .header {
-        gap: 1rem;
-    }
-}
-@media only screen and (max-width: 500px) {
-    section.personal-brand .title > .inner > .abs {
-        left: -5vw;
-    }
-    section.personal-brand .title > .inner > .abs img {
-        height: 25vw;
-    }
-    section.qa .content > .text-bottom {
-        font-size: 1.5rem;
-    }
-    section.qa .title {
-        font-size: 3rem;
-    }
-    header > div.offer {
-        padding-left: 1.5rem;
-        padding-right: 0;
-    }
-    header > div.offer > div:not(.offer-text-wrapper) {
-        padding-right: 1.5rem;
-    }
-    header > div.offer > div.offer-text-wrapper .offer-text {
-        white-space: nowrap;
-        font-size: 1.2rem;
-        padding: 1.5rem 2.5rem 1.5rem 1rem;
-    }
-    section.personal-brand {
-        background-position: -70% 0;
-        background-repeat: no-repeat;
-        background-size: 80% 50%;
-    }
-}
-@media only screen and (max-width: 480px) {
-    section.author {
-        padding: 1rem 0;
+            margin-top: 3rem;
+        }
+
+        section.benefits .container > div .text > .title {
+            font-size: 2rem;
+        }
+
+        section.benefits .container > div .text > .description {
+            font-size: 1rem;
+        }
+
+        section.benefits > .title .abs {
+            display: none;
+        }
+
+        section.benefits > .title .inner {
+            padding-left: 0;
+            width: 100%;
+            align-items: center;
+        }
+
+        section.qa .content > .help-btn {
+            padding: 1.75rem 7.5rem;
+        }
+
+        section.qa .content > .help-btn .text {
+            font-size: 1.5rem;
+        }
+
+        footer .links {
+            gap: 1.5rem;
+        }
+
+        footer .icon-wrapper a {
+            width: 4rem;
+            height: 4rem;
+        }
+
+        footer .links > a {
+            font-size: 1.1rem;
+        }
+
+        footer {
+            padding: 5rem 3rem 0 3rem;
+        }
+
+        section.qa .content > .question-wrapper .right, section.qa .content > .question-wrapper .left {
+            font-size: 1rem;
+            line-height: 130%;
+            width: 60%;
+        }
+
+        section.qa .title {
+            font-size: 3.25rem;
+        }
+
+        section.qa .content > .question-wrapper {
+            margin-top: -2rem;
+        }
+
+        footer .beauty-text {
+            margin-top: 0;
+        }
+
+        section.qa {
+            padding: 4rem 1rem;
+        }
+
+        section.program .module-wrapper > .header {
+            gap: 1rem;
+        }
     }
 
-    section.after .after-row > .after-item {
-        padding: 1rem;
-    }
+    @media only screen and (max-width: 500px) {
+        section.personal-brand .title > .inner > .abs {
+            left: -5vw;
+        }
 
-    section.author .content .left .img-mobile img {
-        width: 120%;
-    }
+        section.personal-brand .title > .inner > .abs img {
+            height: 25vw;
+        }
 
-    section.author .left > .achievements > div {
-        padding: 0 2rem;
-    }
+        section.qa .content > .text-bottom {
+            font-size: 1.5rem;
+        }
 
-    section.after .title > div {
-        font-size: 3.25rem;
-    }
+        section.qa .title {
+            font-size: 3rem;
+        }
 
-    section.program .title > div {
-        font-size: 3.5rem;
-    }
+        header > div.offer {
+            padding-left: 1.5rem;
+            padding-right: 0;
+        }
 
-    section.extra > .content > .row,
-    section.extra > .content {
-        gap: 1rem;
-    }
+        header > div.offer > div:not(.offer-text-wrapper) {
+            padding-right: 1.5rem;
+        }
 
-    section.tariffs {
-        padding: 3rem 1rem;
-    }
+        header > div.offer > div.offer-text-wrapper .offer-text {
+            white-space: nowrap;
+            font-size: 1.2rem;
+            padding: 1.5rem 2.5rem 1.5rem 1rem;
+        }
 
-    section.qa .content > .help-btn {
-        padding: 1.25rem 5rem;
+        section.personal-brand {
+            background-position: -70% 0;
+            background-repeat: no-repeat;
+            background-size: 80% 50%;
+        }
     }
+    @media only screen and (max-width: 480px) {
+        section.author {
+            padding: 1rem 0;
+        }
 
-    section.qa .content > .help-text {
-        font-size: 1.5rem;
-        font-family: "Fixel Semibold", sans-serif;
-    }
+        section.after .after-row > .after-item {
+            padding: 1rem;
+        }
 
-    section.after {
-        padding: 3rem .5rem;
-    }
+        section.author .content .left .img-mobile img {
+            width: 120%;
+        }
 
-    section.program .module-wrapper .toggle-btn {
-        width: 2.5rem;
-        height: 2.5rem;
-        min-width: 2.5rem;
-    }
+        section.author .left > .achievements > div {
+            padding: 0 2rem;
+        }
 
-    section.program > .content {
-        padding: 0 .5rem;
-    }
+        section.after .title > div {
+            font-size: 3.25rem;
+        }
 
-    section.program .module-wrapper > .header {
-        gap: 1rem;
-    }
+        section.program .title > div {
+            font-size: 3.5rem;
+        }
 
-    section.exmaples-shorts .title > div:first-child {
-        font-size: 2.5rem;
-    }
+        section.extra > .content > .row,
+        section.extra > .content {
+            gap: 1rem;
+        }
 
-    section.exmaples-shorts .title > div:last-child {
-        font-size: 2rem;
-    }
+        section.tariffs {
+            padding: 3rem 1rem;
+        }
 
-    header {
-        padding-left: 1rem;
-        padding-right: 1rem;
-    }
+        section.qa .content > .help-btn {
+            padding: 1.25rem 5rem;
+        }
 
-    header .button,
-    header .right .pre {
-        min-width: 100%;
-    }
+        section.qa .content > .help-text {
+            font-size: 1.5rem;
+            font-family: "Fixel Semibold", sans-serif;
+        }
 
-    header .right .pre {
-        padding: 1rem 1.5rem;
-    }
+        section.after {
+            padding: 3rem .5rem;
+        }
 
-    header .right img {
-        margin-top: -2.5rem;
-    }
+        section.program .module-wrapper .toggle-btn {
+            width: 2.5rem;
+            height: 2.5rem;
+            min-width: 2.5rem;
+        }
 
-    header .title-wrapper .logo {
-        width: 80%;
-    }
+        section.program > .content {
+            padding: 0 .5rem;
+        }
 
-    section.for .content .item .inner .text, section.for .content .item .inner .text span {
-        font-size: .75rem;
-    }
+        section.program .module-wrapper > .header {
+            gap: 1rem;
+        }
 
-    section.for .content .item img {
-        width: 35%;
-    }
+        section.exmaples-shorts .title > div:first-child {
+            font-size: 2.5rem;
+        }
 
-    section.for .content .item .main {
-        padding-left: 3.5rem;
-    }
+        section.exmaples-shorts .title > div:last-child {
+            font-size: 2rem;
+        }
 
-    section.for .content .item .inner {
-        gap: 1.5rem;
-    }
-    section.for .content .item .main div {
-        font-size: 1.25rem;
-    }
-    section.for .content .item .main img {
-        width: 5.5rem;
-    }
-}
-@media only screen and (max-width: 420px) {
-    html {
-        font-size: 14px;
-    }
-    section.author .left > .author-text .bottom {
-        font-size: 1.1rem;
-        line-height: 120%;
-    }
-    section.author .left > .achievements .text, section.author .left > .achievements .num {
-        font-size: 1.1rem;
-    }
-    header > .offer .offer-text {
-        font-size: 1.1rem;
-    }
-    section.personal-brand .title > .inner > div {
-        font-size: 3.25rem;
-    }
-    section.after .title > div {
-        font-size: 2.75rem;
-    }
-    section.after {
-        padding: 3rem 0 0 0;
-    }
-    section.after > div:not(.img-mobile) {
-        padding-left: .5rem;
-        padding-right: .5rem;
-    }
-    section.program .module-wrapper > .header {
-        gap: 1rem;
-    }
-    section.exmaples-shorts iframe {
-        width: 90%;
-        height: auto;
-    }
-    section.tariffs .disclaimer, section.tariffs .disclaimer span, section.tariffs .disclaimer a {
-        font-size: .9rem;
-    }
-}
-@media only screen and (max-width: 359px) {
-    html {
-        font-size: 12px;
-    }
+        header {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
 
+        header .button,
+        header .right .pre {
+            min-width: 100%;
+        }
+
+        header .right .pre {
+            padding: 1rem 1.5rem;
+        }
+
+        header .right img {
+            margin-top: -2.5rem;
+        }
+
+        header .title-wrapper .logo {
+            width: 80%;
+        }
+
+        section.for .content .item .inner .text, section.for .content .item .inner .text span {
+            font-size: .75rem;
+        }
+
+        section.for .content .item img {
+            width: 35%;
+        }
+
+        section.for .content .item .main {
+            padding-left: 3.5rem;
+        }
+
+        section.for .content .item:nth-of-type(2) .main {
+            padding: .75rem 3rem .75rem .75rem;
+        }
+
+        section.for .content .item .inner {
+            gap: 1.5rem;
+        }
+
+        section.for .content .item .main div {
+            font-size: 1.25rem;
+        }
+
+        section.for .content .item .main img {
+            width: 5.5rem;
+        }
+    }
+    @media only screen and (max-width: 420px) {
+        html {
+            font-size: 14px;
+        }
+        section.exmaples {
+            padding: 3rem 10vw;
+        }
+
+        section.author .left > .author-text .bottom {
+            font-size: 1.1rem;
+            line-height: 120%;
+        }
+
+        section.author .left > .achievements .text, section.author .left > .achievements .num {
+            font-size: 1.1rem;
+        }
+
+        header > .offer .offer-text {
+            font-size: 1.1rem;
+        }
+
+        section.personal-brand .title > .inner > div {
+            font-size: 3.25rem;
+        }
+
+        section.after .title > div {
+            font-size: 2.75rem;
+        }
+
+        section.after {
+            padding: 3rem 0 0 0;
+        }
+
+        section.after > div:not(.img-mobile) {
+            padding-left: .5rem;
+            padding-right: .5rem;
+        }
+
+        section.program .module-wrapper > .header {
+            gap: 1rem;
+        }
+
+        section.exmaples-shorts iframe {
+            width: 90%;
+            height: auto;
+        }
+
+        section.tariffs .disclaimer, section.tariffs .disclaimer span, section.tariffs .disclaimer a {
+            font-size: .9rem;
+        }
+    }
+    @media only screen and (max-width: 359px) {
+        html {
+            font-size: 12px;
+        }
+
+    }
 }
 
 
