@@ -2620,12 +2620,14 @@ section.video .left img {
     }
 
     section.for .content .item .inner .text, section.for .content .item .inner .text span {
-        font-size: .85rem;
+        font-size: .9rem;
+    }
+    section.for .title, section.exmaples .title {
+        font-size: 4rem;
     }
     section.for .content .item {
         gap: 1rem;
     }
-
     section.for .content .item img {
         width: 35%;
     }
@@ -2648,6 +2650,13 @@ section.video .left img {
 
     section.for .content .item .main img {
         width: 5.5rem;
+    }
+    section.program .details > .bottom > .results{
+        padding: 2rem 2rem 1.5rem 2rem;
+    }
+    section.program .details > .bottom > .results .left .item, section.program .details > .bottom > .results .right .item,
+    section.program .details > .top .item .text {
+        font-size: 1.1rem;
     }
 }
 @media only screen and (max-width: 420px) {
@@ -2690,7 +2699,12 @@ section.video .left img {
     section.program .module-wrapper > .header {
         gap: 1rem;
     }
-
+    section.for {
+        padding: 2rem 5px;
+    }
+    section.exmaples > .title > div:last-child {
+        font-size: 2.5rem;
+    }
 }
 @media only screen and (max-width: 359px) {
     html {
