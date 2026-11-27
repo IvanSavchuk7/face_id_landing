@@ -2396,7 +2396,7 @@ section.tariffs .light .item > .text .list .dot-round {
     }
 
     header .title > div.marquee-text {
-        font-size: 2.75rem;
+        font-size: 2.5rem;
     }
 
     header .title-wrapper .logo {
@@ -2628,6 +2628,9 @@ section.tariffs .light .item > .text .list .dot-round {
         section.program .module-wrapper > .header {
             gap: 1rem;
         }
+        section.for .content .item {
+
+        }
     }
 
     @media only screen and (max-width: 500px) {
@@ -2756,11 +2759,14 @@ section.tariffs .light .item > .text .list .dot-round {
         }
 
         header .title-wrapper .logo {
-            width: 80%;
+            width: 70%;
         }
 
         section.for .content .item .inner .text, section.for .content .item .inner .text span {
-            font-size: .75rem;
+            font-size: .85rem;
+        }
+        section.for .content .item {
+            gap: 1rem;
         }
 
         section.for .content .item img {
