@@ -2335,6 +2335,12 @@ section.video .left img {
         font-size: 1rem;
         text-align: left;
     }
+    section.program .title > div:first-child {
+        padding-left: 7rem;
+    }
+    section.program .content {
+        padding: 0;
+    }
 }
 @media only screen and (max-width: 600px) {
     section.extra > .content > .row > div .text br {
@@ -2356,7 +2362,12 @@ section.video .left img {
     section.for {
         padding: 2rem 10px;
     }
-
+    section.program {
+        padding: 2rem 2rem;
+    }
+    section.program .title > div:first-child {
+        padding-left: 7rem;
+    }
     section.for .content .item {
         gap: 1.25rem;
         padding: .75rem;
@@ -2555,11 +2566,18 @@ section.video .left img {
     section.program .module-wrapper > .header {
         gap: 1rem;
     }
-
+    section.exmaples .button {
+        font-size: 1.25rem;
+    }
     section.exmaples-shorts .title > div:first-child {
         font-size: 2.5rem;
     }
-
+    section.video .left {
+        font-size: 1.1rem;
+    }
+    section.video .right video {
+        max-width: min(100%);
+    }
     section.exmaples-shorts .title > div:last-child {
         font-size: 2rem;
     }
@@ -2568,7 +2586,22 @@ section.video .left img {
         padding-left: 1rem;
         padding-right: 1rem;
     }
-
+    section.program {
+        padding: 2rem 1rem;
+    }
+    section.video .left img {
+        margin-bottom: -1.5rem;
+    }
+    section.video .left span {
+        font-size: 2.3rem;
+    }
+    section.program > .title {
+        padding-left: 0;
+        padding-right: 0;
+    }
+    section.program .title > div:first-child {
+        padding-left: 4rem;
+    }
     header .button,
     header .right .pre {
         min-width: 100%;
@@ -2649,7 +2682,6 @@ section.video .left img {
     section.after {
         padding: 3rem 0 0 0;
     }
-
     section.after > div:not(.img-mobile) {
         padding-left: .5rem;
         padding-right: .5rem;
