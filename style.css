@@ -83,6 +83,80 @@ section.tariffs .disclaimer span {
 html main {
     overflow: hidden;
 }
+section.video {
+    display: grid;
+    position: relative;
+    z-index: 20;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    background-color: #F25B92;
+    padding: 4rem;
+    box-sizing: border-box;
+
+}
+
+section.video .left {
+    line-height: 1.35;
+    font-size: 1.4rem;
+}
+section.video .left span {
+    font-size: 3.5rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+section.video .right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+}
+
+section.video .right video {
+    display: block;
+    z-index: 2;
+    width: 100%;
+    max-width: min(360px, 42vh);
+    height: auto;
+
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+
+    outline: 3px solid #FFFFFF;
+}
+
+/* Tablets */
+
+@media (max-width: 1240px) {
+    section.video {
+        padding: 4rem;
+        gap: 2.5rem;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 830px) {
+    section.video {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+
+        padding: 3rem 1.5rem;
+    }
+
+    section.video .left {
+        text-align: center;
+        font-size: clamp(1.25rem, 4vw, 2rem);
+    }
+
+    section.video .right video {
+        max-width: min(320px, 45vh);
+        border-radius: 20px;
+    }
+}
 * {
     box-sizing: border-box;
     margin: 0;
@@ -354,7 +428,7 @@ section.program .title > div:first-child {
     padding-left: 14rem;
 }
 section.author {
-    padding: 2rem 0 0 5rem;
+    padding: 2rem 4rem;
     display: flex;
     flex-direction: column;
     gap: 2rem;
@@ -372,7 +446,9 @@ section.author > .content .right {
 }
 section.author > .content .right img {
     height: auto;
-    width: 100%;
+    width: 85%;
+    display: block;
+    margin: auto;
     image-rendering: auto;
     object-fit: contain;
 }
@@ -666,10 +742,6 @@ section.program .details > .bottom > .results > div:not(:first-child) {
     flex-direction: column;
     gap: 1rem;
 }
-section.program .details > .bottom > .results .left,
-section.program .details > .bottom > .results .right {
-    padding-top: .5rem;
-}
 section.program .details > .bottom > .results .left .item,
 section.program .details > .bottom > .results .right .item {
     font-size: 1rem;
@@ -870,7 +942,46 @@ section.exmaples .examples-grid {
 
     margin: 0;
 }
+section.author .right {
+    position: relative;
+}
 
+
+section.author .right::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+
+    width: 100%;
+    height: 20%;
+
+    background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.25) 30%,
+            rgba(255, 255, 255, 0.65) 65%,
+            rgba(255, 255, 255, 1) 100%
+    );
+
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+    backdrop-filter: blur(8px) saturate(140%);
+
+    -webkit-mask-image: linear-gradient(
+            to bottom,
+            transparent 0%,
+            #000 80%
+    );
+
+    mask-image: linear-gradient(
+            to bottom,
+            transparent 0%,
+            #000 80%
+    );
+
+    pointer-events: none;
+    z-index: 2;
+}
 section.exmaples .examples-card {
     position: relative;
 
@@ -1537,7 +1648,16 @@ section.tariffs .includes > .list > .unavailable > .item > .text .list .dot-roun
 section.tariffs .light .item > .text .list .dot-round {
     background: #F25B92 !important;
 }
-
+section.program {
+    padding: 2rem 4rem;
+}
+section.video .left img {
+    width: 35%;
+    height: auto;
+    display: block;
+    margin-bottom: -3rem;
+    margin-top: -3rem;
+}
 @media screen and (min-width: 2560px) and (max-width: 3840px) {
     html {
         font-size: 24px;
@@ -1557,6 +1677,15 @@ section.tariffs .light .item > .text .list .dot-round {
     section.for .content .item .inner .text, section.for .content .item .inner .text span {
         font-size: 1.2rem;
     }
+    section.author > .content .right img {
+        width: 60%;
+    }
+    section.author {
+        margin-bottom: -5px;
+    }
+    section.video .right video {
+        max-width: min(470px, 42vh);
+    }
 }
 @media only screen and (min-width: 1921px) and (max-width: 2559px) {
     html {
@@ -1568,6 +1697,12 @@ section.tariffs .light .item > .text .list .dot-round {
     section.author {
         padding-left: 10rem;
     }
+    section.video .right video {
+        max-width: min(470px, 42vh);
+    }
+    section.author .right::after {
+        height: 35%;
+    }
 }
 @media only screen and (min-width: 1441px) and (max-width: 1920px) {
     section.personal-brand .title > .inner > .abs {
@@ -1578,9 +1713,6 @@ section.tariffs .light .item > .text .list .dot-round {
     }
     section.personal-brand .content {
         margin-top: 4rem;
-    }
-    section.author {
-        padding-left: 7rem;
     }
     section.after .right > .wrapper > .after-row {
         padding: 2rem 2rem 2rem 1.5rem;
@@ -1596,6 +1728,10 @@ section.tariffs .light .item > .text .list .dot-round {
     section.program > .abs {
         right: -5rem;
     }
+    section.author > .content .right img {
+        width: 95%;
+    }
+
 }
 @media only screen and (min-width: 1240px) and (max-width: 1600px) {
     html {
@@ -1623,14 +1759,14 @@ section.tariffs .light .item > .text .list .dot-round {
         right: -5rem;
         z-index: -1;
     }
+    section.video .left {
+        font-size: 1.3rem;
+    }
     section.program .details > .bottom > .results {
         padding: 2rem 3.5rem 1.5rem 3rem;
     }
-    section.extra > .title > .inner {
-        font-size: 4rem;
-    }
-    section.extra > .title .abs {
-        width: 55%;
+    section.author {
+        padding: 2rem;
     }
 }
 @media only screen and (min-width: 1240px) and (max-width: 1440px) {
@@ -1661,6 +1797,18 @@ section.tariffs .light .item > .text .list .dot-round {
     }
     section.qa .content > .help-btn {
         padding: 1.25rem 5rem;
+    }
+    section.video .left span {
+        font-size: 3rem;
+    }
+    section.author > .content .right img {
+        width: 100%;
+    }
+    section.author > .content .left {
+        width: 50%;
+    }
+    section.author .left > .achievements .text {
+        font-size: .9rem;
     }
 }
 @media only screen and (min-width: 830px) and (max-width: 1340px) {
@@ -1706,9 +1854,12 @@ section.tariffs .light .item > .text .list .dot-round {
         gap: 2rem;
     }
     section.author > .content .right img {
-        width: 110%;
-        margin-left: -10%;
+        width: 100%;
     }
+    section.author .right::after {
+        height: 50%;
+    }
+
     section.after {
         padding: 3rem 3rem 3rem 0;
     }
@@ -1750,6 +1901,24 @@ section.tariffs .light .item > .text .list .dot-round {
     section.for .content .item {
         width: 85%;
     }
+    section.author .left > .achievements .text {
+        font-size: .8rem;
+    }
+    section.author {
+        padding: 2rem;
+    }
+    section.video .left span {
+        font-size: 2.7rem;
+    }
+    section.video .left {
+        font-size: 1.2rem;
+    }
+    section.video .left img {
+        margin-bottom: -2.5rem;
+    }
+    section.video .right video {
+        max-width: min(360px, 35vh);
+    }
 }
 @media only screen and (max-width: 1239px) {
     section.program > .content {
@@ -1765,28 +1934,6 @@ section.tariffs .light .item > .text .list .dot-round {
     section.program .details > .bottom > .results {
         padding: 2rem 3.5rem 1.5rem 3rem;
     }
-    section.tariffs {
-        padding: 3rem 1rem;
-    }
-    section.tariffs > .content .includes > .description {
-        min-height: 120px;
-    }
-    section.tariffs .content .btns > a {
-        font-size: .9rem;
-    }
-    section.qa {
-        padding: 4rem 5rem;
-    }
-    section.qa .content > .help-btn {
-        padding: 1.25rem 5rem;
-    }
-    section.qa .content > .question-wrapper .right,
-    section.qa .content > .question-wrapper .left {
-        font-size: 1.1rem;
-    }
-    section.qa .content > .question-wrapper {
-        gap: 1rem;
-    }
 }
 @media only screen and (min-width: 830px) and (max-width: 1023px) {
     html {
@@ -1794,16 +1941,6 @@ section.tariffs .light .item > .text .list .dot-round {
     }
     header > .offer .offer-text {
         font-size: 1.4rem;
-    }
-    header > .offer > .button,
-    section.personal-brand .button,
-    section.author .button,
-    section.program .button,
-    section.benefits .button {
-        height: 7.5rem;
-    }
-    header > .offer > .button {
-        flex: 2.5;
     }
     section.exmaples .button {
         width: 50vw;
@@ -1818,15 +1955,33 @@ section.tariffs .light .item > .text .list .dot-round {
         padding: 1.25rem 1rem;
     }
     section.author {
-        padding-left: 1rem;
+        padding: 2rem 1rem;
+    }
+    section.author > .content .right {
+        display: flex;
+    }
+    section.author .right::after {
+        height: 40%;
     }
     section.author > .content .left {
         width: 60%;
         gap: 2rem;
     }
+    section.video .left span {
+        font-size: 2.5rem;
+    }
+    section.video .left {
+        font-size: 1.1rem;
+    }
+    section.video .left img {
+        width: 45%;
+        margin-bottom: -2rem;
+    }
+    section.video .right video {
+        max-width: min(360px, 30vh);
+    }
     section.author > .content .right img {
-        width: 130%;
-        margin-left: -20%;
+        width: 100%;
     }
     section.author .button {
         align-self: center;
@@ -1883,6 +2038,10 @@ section.tariffs .light .item > .text .list .dot-round {
     }
     section.benefits > .title .abs {
         left: calc(70% + 10rem);
+    }
+    section.author > .content .left {
+        z-index: 5;
+        position: relative;
     }
 }
 @media only screen and (min-width: 830px) and (max-width: 940px) {
@@ -2042,87 +2201,16 @@ section.tariffs .light .item > .text .list .dot-round {
     }
     section.author .left > .nums {
         gap: 4rem;
+        margin-bottom: -2rem;
     }
     section.author .left > .achievements .text,
     section.author .left > .achievements .num {
         font-size: 1.05rem;
     }
-    section.author .button {
-        align-self: center;
-    }
-    section.after .left {
-        display: none;
-    }
-    section.after .content > .right {
-        width: 100%;
-    }
-    section.after .right > .wrapper {
-        gap: 0;
-    }
-    section.after {
-        padding: 3rem 0 0 0;
-    }
-    section.after .right > .wrapper > .after-row:not(:nth-child(2)) {
-        border: none;
-    }
-    section.after .right .after-row {
-        flex-direction: column;
-        gap: 1rem;
-        width: 100%;
-    }
-    section.after .right > .wrapper > .after-row {
-        gap: 1.5rem;
-        padding: 1rem 2rem 1rem 2rem;
-    }
-    section.after .after-row > .after-item {
-        padding: 2rem 3rem 2rem 2rem;
-    }
-    body > main > section.after > div.content > div.right > div > div:nth-child(3) {
-        padding-top: 0;
-    }
-    body > main > section.after > div.content > div.right > div > div:nth-child(1) {
-        padding-bottom: 0;
-    }
-    body > main > section.after > div.content > div.right > div > div:nth-child(2) > div:nth-child(2) {
-        padding-bottom: 2rem;
-    }
-    body > main > section.after > div.content > div.right > div > div:nth-child(3) {
-        gap: 0;
-    }
-    body > main > section.after > div.content > div.right > div > div:nth-child(3) > div:nth-child(1) {
-        border-top: 1px solid #C9C9C9;
-    }
-    section.after .after-row:nth-child(2) > .after-item:last-child {
-        background: #F25B92;
-    }
-    section.after .after-row:nth-child(2) > .after-item:last-child .text > div {
-        color: white;
-    }
-    section.after .after-row:first-child > .after-item:last-child {
-        background: rgba(255, 208, 225, 0.46);
-    }
-    section.after .after-item .text {
-        padding-top: 1rem;
-    }
-    section.after .after-item .img {
-        width: 4rem;
-        height: 4rem;
-        min-width: 4rem;
-    }
-    section.after .after-item .text > div {
-        font-size: 1.15rem;
-    }
-    section.after .after-item .text > div:first-child {
-        font-size: 1.25rem;
-    }
-    section.after .after-row:nth-child(2) > .after-item:last-child img.mobile {
+    section.author .left > .author-text .about span {
         display: block;
-    }
-    section.after .after-row:nth-child(2) > .after-item:last-child img:not(.mobile) {
-        display: none;
-    }
-    section.after .title > div {
-        font-size: 4.5rem;
+        margin-top: .25rem;
+        font-size: 1.2rem;
     }
     section.program > .content {
         padding: 0 5%;
@@ -2181,110 +2269,9 @@ section.tariffs .light .item > .text .list .dot-round {
     }
     section.program .module-wrapper:first-child .toggle-btn {
         background: #F25B92;
-    }
-    section.program .title > div:first-child {
-        padding-left: 7rem;
-    }
-    section.extra > .title > .inner {
-        font-size: 3rem;
-    }
-    section.extra > .title > .inner {
-        width: 80%;
-    }
-    section.extra > .title .abs {
-        width: 50%;
-        top: 7rem;
-    }
-    section.extra > .title > .inner > div:nth-child(2),
-    section.extra > .title > .inner > div:nth-child(3) {
-        text-align: center;
-    }
-    section.extra > .content > .row {
-        flex-wrap: wrap;
-        padding: 0;
-        border: none;
-    }
-    section.extra > .content > .row:first-child > div:nth-child(2) {
-        order: 1;
-    }
-    section.extra > .content > .row > div {
-        width: calc(50% - 1rem);
-        flex: auto;
-        order: 2;
-    }
-    section.extra > .content > .row > div .text {
-        padding-top: 1px;
-    }
-    section.extra > .content > .row > div span {
-        font-family: "Fixel Semibold", sans-serif;
-    }
-    section.extra > .content > .row img {
-        width: .8rem;
-        min-width: .8rem;
-        height: .8rem;
-    }
-    section.extra > .img-mobile {
-        width: 100%;
-        display: block;
-        margin-top: -45%;
-    }
-    section.extra > .img-mobile img {
-        width: 100%;
-    }
-    section.tariffs {
-        padding: 3rem 10vw;
-    }
-    section.tariffs > .content {
-        flex-direction: column;
-        gap: 3rem;
-        padding-top: 1rem;
-    }
-    section.tariffs > .content .includes > .description {
-        min-height: auto;
-        padding-bottom: 1.5rem;
-    }
-    section.benefits {
-        padding: 3rem 1rem;
-    }
-    section.benefits .container {
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: 1fr 1fr;
-        grid-template-areas:
-        "white-1 pink-1"
-        "black-1 image-2"
-        "image-3 white-2";
-        margin-top: 3rem;
-    }
+    }g
     header > .abs {
         display: none;
-    }
-    section.benefits .container .image-1{
-        display: none;
-    }
-    section.benefits .container > div:not(.image-1):not(.image-2):not(.image-3) {
-        padding: 1.5rem 2.5rem 2rem 1.5rem;
-    }
-    section.benefits .container > div .text > .title {
-        font-size: 1.5rem;
-    }
-    section.benefits .container > div .text > .description {
-        font-size: .9rem;
-    }
-    section.benefits > .title .inner {
-        font-size: 3.5rem;
-    }
-    section.benefits > .title .abs {
-        left: 25%;
-        top: 120%;
-        width: 15rem;
-        height: 15rem;
-        transform: translate(-50%, -50%);
-    }
-    section.qa .content > .question-wrapper {
-        flex-direction: column;
-        width: 100%;
-        align-items: center;
-        gap: 1.5rem;
     }
     section.program .details > .top .item .num {
         width: 1.25rem;
@@ -2295,54 +2282,6 @@ section.tariffs .light .item > .text .list .dot-round {
     }
     section.program .details > .top .item .text {
         font-size: 1rem;
-    }
-    section.qa .content > .question-wrapper > div {
-        order: 2;
-        width: 50%;
-    }
-    section.qa .content > .question-wrapper > div br {
-        display: none;
-    }
-    section.qa .content > .question-wrapper > .center {
-        order: 1;
-        max-width: 450px;
-    }
-    section.qa .content > .question-wrapper > .left {
-        align-self: baseline;
-    }
-    section.qa .content > .question-wrapper > .right {
-        align-self: flex-end;
-        font-family: "Fixel Semibold", sans-serif;
-    }
-    section.qa .content > .help-btn {
-        padding: 1.75rem 7.5rem;
-    }
-    section.qa .content > .help-btn .text {
-        font-size: 1.75rem;
-    }
-    section.qa .content > .text-bottom br {
-        display: none;
-    }
-    section.qa .content > .text-bottom span:last-child {
-        font-family: "Fixel Semibold", sans-serif;
-    }
-    section.qa .content > .text-bottom span:first-child {
-        display: block;
-        text-align: end;
-    }
-    section.personal-brand .inner .benefit .text {
-        font-size: 1.1rem;
-        line-height: 120%;
-    }
-    section.qa {
-        padding: 4rem 3rem;
-        background-repeat: no-repeat;
-        background-position: center;
-        background-size: cover;
-    }
-
-    section.qa .title {
-        font-size: 4rem;
     }
     header > .title-wrapper > .title-offer {
         padding-top: 1rem;
@@ -2384,7 +2323,18 @@ section.tariffs .light .item > .text .list .dot-round {
     section.for .content .item .main div {
         font-size: 1.35rem;
     }
-
+    section.video .left span {
+        font-size: 2.5rem;
+        text-align: left;
+        margin-bottom: .5rem;
+    }
+    section.program > .title {
+        font-size: 3.5rem;
+    }
+    section.video .left {
+        font-size: 1rem;
+        text-align: left;
+    }
 }
 @media only screen and (max-width: 600px) {
     section.extra > .content > .row > div .text br {
@@ -2503,353 +2453,218 @@ section.tariffs .light .item > .text .list .dot-round {
     body > main > section.qa > div.content > div.question-wrapper > div.left.fixel-regular {
         width: 80%;
     }
-
-    section.exmaples > .title {
-        font-size: 4rem;
-
-        section.exmaples > .title > div:last-child {
-            font-size: 2rem;
-        }
-
-        .swiper-button-next, .swiper-button-prev {
-            width: 4rem;
-            height: 4rem;
-            min-width: 4rem;
-            min-height: 4rem;
-        }
-
-        .swiper-button-next img, .swiper-button-prev img {
-            width: 1.5rem;
-            height: 1.5rem;
-        }
-
-        .swiper-navigation {
-            gap: .5rem;
-        }
-
-        section.extra > div:not(.img-mobile) {
-            padding: 3rem 1rem;
-        }
-
-        section.extra > .title > .inner {
-            width: 100%;
-        }
-
-        section.extra > .title > .inner > div:first-child {
-            text-align: left;
-        }
-
-        section.extra > .title > .inner > div:not(:first-child) {
-            text-align: end;
-        }
-
-        section.extra > .title .abs {
-            top: 12rem;
-        }
-
-        section.benefits .container {
-            grid-template-columns: 1fr;
-            grid-template-rows: repeat(6, 1fr);
-            grid-template-areas:
-        "white-1"
-        "pink-1"
-        "image-2"
-        "black-1"
-        "white-2"
-        "image-3";
-            margin-top: 3rem;
-        }
-
-        section.benefits .container > div .text > .title {
-            font-size: 2rem;
-        }
-
-        section.benefits .container > div .text > .description {
-            font-size: 1rem;
-        }
-
-        section.benefits > .title .abs {
-            display: none;
-        }
-
-        section.benefits > .title .inner {
-            padding-left: 0;
-            width: 100%;
-            align-items: center;
-        }
-
-        section.qa .content > .help-btn {
-            padding: 1.75rem 7.5rem;
-        }
-
-        section.qa .content > .help-btn .text {
-            font-size: 1.5rem;
-        }
-
-        footer .links {
-            gap: 1.5rem;
-        }
-
-        footer .icon-wrapper a {
-            width: 4rem;
-            height: 4rem;
-        }
-
-        footer .links > a {
-            font-size: 1.1rem;
-        }
-
-        footer {
-            padding: 5rem 3rem 0 3rem;
-        }
-
-        section.qa .content > .question-wrapper .right, section.qa .content > .question-wrapper .left {
-            font-size: 1rem;
-            line-height: 130%;
-            width: 60%;
-        }
-
-        section.qa .title {
-            font-size: 3.25rem;
-        }
-
-        section.qa .content > .question-wrapper {
-            margin-top: -2rem;
-        }
-
-        footer .beauty-text {
-            margin-top: 0;
-        }
-
-        section.qa {
-            padding: 4rem 1rem;
-        }
-
-        section.program .module-wrapper > .header {
-            gap: 1rem;
-        }
-        section.for .content .item {
-
-        }
+    section.program .title > div {
+        font-size: 3rem;
+    }
+}
+@media only screen and (max-width: 500px) {
+    section.personal-brand .title > .inner > .abs {
+        left: -5vw;
     }
 
-    @media only screen and (max-width: 500px) {
-        section.personal-brand .title > .inner > .abs {
-            left: -5vw;
-        }
-
-        section.personal-brand .title > .inner > .abs img {
-            height: 25vw;
-        }
-
-        section.qa .content > .text-bottom {
-            font-size: 1.5rem;
-        }
-
-        section.qa .title {
-            font-size: 3rem;
-        }
-
-        header > div.offer {
-            padding-left: 1.5rem;
-            padding-right: 0;
-        }
-
-        header > div.offer > div:not(.offer-text-wrapper) {
-            padding-right: 1.5rem;
-        }
-
-        header > div.offer > div.offer-text-wrapper .offer-text {
-            white-space: nowrap;
-            font-size: 1.2rem;
-            padding: 1.5rem 2.5rem 1.5rem 1rem;
-        }
-
-        section.personal-brand {
-            background-position: -70% 0;
-            background-repeat: no-repeat;
-            background-size: 80% 50%;
-        }
+    section.personal-brand .title > .inner > .abs img {
+        height: 25vw;
     }
-    @media only screen and (max-width: 480px) {
-        section.author {
-            padding: 1rem 0;
-        }
 
-        section.after .after-row > .after-item {
-            padding: 1rem;
-        }
-
-        section.author .content .left .img-mobile img {
-            width: 120%;
-        }
-
-        section.author .left > .achievements > div {
-            padding: 0 2rem;
-        }
-
-        section.after .title > div {
-            font-size: 3.25rem;
-        }
-
-        section.program .title > div {
-            font-size: 3.5rem;
-        }
-
-        section.extra > .content > .row,
-        section.extra > .content {
-            gap: 1rem;
-        }
-
-        section.tariffs {
-            padding: 3rem 1rem;
-        }
-
-        section.qa .content > .help-btn {
-            padding: 1.25rem 5rem;
-        }
-
-        section.qa .content > .help-text {
-            font-size: 1.5rem;
-            font-family: "Fixel Semibold", sans-serif;
-        }
-
-        section.after {
-            padding: 3rem .5rem;
-        }
-
-        section.program .module-wrapper .toggle-btn {
-            width: 2.5rem;
-            height: 2.5rem;
-            min-width: 2.5rem;
-        }
-
-        section.program > .content {
-            padding: 0 .5rem;
-        }
-
-        section.program .module-wrapper > .header {
-            gap: 1rem;
-        }
-
-        section.exmaples-shorts .title > div:first-child {
-            font-size: 2.5rem;
-        }
-
-        section.exmaples-shorts .title > div:last-child {
-            font-size: 2rem;
-        }
-
-        header {
-            padding-left: 1rem;
-            padding-right: 1rem;
-        }
-
-        header .button,
-        header .right .pre {
-            min-width: 100%;
-        }
-
-        header .right .pre {
-            padding: 1rem 1.5rem;
-        }
-
-        header .right img {
-            margin-top: -2.5rem;
-        }
-
-        header .title-wrapper .logo {
-            width: 70%;
-        }
-
-        section.for .content .item .inner .text, section.for .content .item .inner .text span {
-            font-size: .85rem;
-        }
-        section.for .content .item {
-            gap: 1rem;
-        }
-
-        section.for .content .item img {
-            width: 35%;
-        }
-
-        section.for .content .item .main {
-            padding-left: 3.5rem;
-        }
-
-        section.for .content .item:nth-of-type(2) .main {
-            padding: .75rem 3rem .75rem .75rem;
-        }
-
-        section.for .content .item .inner {
-            gap: 1.5rem;
-        }
-
-        section.for .content .item .main div {
-            font-size: 1.25rem;
-        }
-
-        section.for .content .item .main img {
-            width: 5.5rem;
-        }
+    section.qa .content > .text-bottom {
+        font-size: 1.5rem;
     }
-    @media only screen and (max-width: 420px) {
-        html {
-            font-size: 14px;
-        }
-        section.exmaples {
-            padding: 3rem 10vw;
-        }
 
-        section.author .left > .author-text .bottom {
-            font-size: 1.1rem;
-            line-height: 120%;
-        }
-
-        section.author .left > .achievements .text, section.author .left > .achievements .num {
-            font-size: 1.1rem;
-        }
-
-        header > .offer .offer-text {
-            font-size: 1.1rem;
-        }
-
-        section.personal-brand .title > .inner > div {
-            font-size: 3.25rem;
-        }
-
-        section.after .title > div {
-            font-size: 2.75rem;
-        }
-
-        section.after {
-            padding: 3rem 0 0 0;
-        }
-
-        section.after > div:not(.img-mobile) {
-            padding-left: .5rem;
-            padding-right: .5rem;
-        }
-
-        section.program .module-wrapper > .header {
-            gap: 1rem;
-        }
-
-        section.exmaples-shorts iframe {
-            width: 90%;
-            height: auto;
-        }
-
-        section.tariffs .disclaimer, section.tariffs .disclaimer span, section.tariffs .disclaimer a {
-            font-size: .9rem;
-        }
+    section.qa .title {
+        font-size: 3rem;
     }
-    @media only screen and (max-width: 359px) {
-        html {
-            font-size: 12px;
-        }
 
+    header > div.offer {
+        padding-left: 1.5rem;
+        padding-right: 0;
     }
+
+    header > div.offer > div:not(.offer-text-wrapper) {
+        padding-right: 1.5rem;
+    }
+
+    header > div.offer > div.offer-text-wrapper .offer-text {
+        white-space: nowrap;
+        font-size: 1.2rem;
+        padding: 1.5rem 2.5rem 1.5rem 1rem;
+    }
+
+    section.personal-brand {
+        background-position: -70% 0;
+        background-repeat: no-repeat;
+        background-size: 80% 50%;
+    }
+}
+@media only screen and (max-width: 480px) {
+    section.author {
+        padding: 1rem 0;
+    }
+
+    section.after .after-row > .after-item {
+        padding: 1rem;
+    }
+
+    section.author .content .left .img-mobile img {
+        width: 120%;
+    }
+
+    section.author .left > .achievements > div {
+        padding: 0 2rem;
+    }
+
+    section.after .title > div {
+        font-size: 3.25rem;
+    }
+
+    section.program .title > div {
+        font-size: 3.5rem;
+    }
+
+    section.extra > .content > .row,
+    section.extra > .content {
+        gap: 1rem;
+    }
+
+    section.tariffs {
+        padding: 3rem 1rem;
+    }
+
+    section.qa .content > .help-btn {
+        padding: 1.25rem 5rem;
+    }
+
+    section.qa .content > .help-text {
+        font-size: 1.5rem;
+        font-family: "Fixel Semibold", sans-serif;
+    }
+
+    section.after {
+        padding: 3rem .5rem;
+    }
+
+    section.program .module-wrapper .toggle-btn {
+        width: 2.5rem;
+        height: 2.5rem;
+        min-width: 2.5rem;
+    }
+
+    section.program > .content {
+        padding: 0 .5rem;
+    }
+
+    section.program .module-wrapper > .header {
+        gap: 1rem;
+    }
+
+    section.exmaples-shorts .title > div:first-child {
+        font-size: 2.5rem;
+    }
+
+    section.exmaples-shorts .title > div:last-child {
+        font-size: 2rem;
+    }
+
+    header {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    header .button,
+    header .right .pre {
+        min-width: 100%;
+    }
+
+    header .right .pre {
+        padding: 1rem 1.5rem;
+    }
+
+    header .right img {
+        margin-top: -2.5rem;
+    }
+
+    header .title-wrapper .logo {
+        width: 70%;
+    }
+
+    section.for .content .item .inner .text, section.for .content .item .inner .text span {
+        font-size: .85rem;
+    }
+    section.for .content .item {
+        gap: 1rem;
+    }
+
+    section.for .content .item img {
+        width: 35%;
+    }
+
+    section.for .content .item .main {
+        padding-left: 3.5rem;
+    }
+
+    section.for .content .item:nth-of-type(2) .main {
+        padding: .75rem 3rem .75rem .75rem;
+    }
+
+    section.for .content .item .inner {
+        gap: 1.5rem;
+    }
+
+    section.for .content .item .main div {
+        font-size: 1.25rem;
+    }
+
+    section.for .content .item .main img {
+        width: 5.5rem;
+    }
+}
+@media only screen and (max-width: 420px) {
+    html {
+        font-size: 14px;
+    }
+    section.exmaples {
+        padding: 3rem 10vw;
+    }
+
+    section.author .left > .author-text .bottom {
+        font-size: 1.1rem;
+        line-height: 120%;
+    }
+
+    section.author .left > .achievements .text, section.author .left > .achievements .num {
+        font-size: 1.1rem;
+    }
+
+    header > .offer .offer-text {
+        font-size: 1.1rem;
+    }
+
+    section.personal-brand .title > .inner > div {
+        font-size: 3.25rem;
+    }
+
+    section.after .title > div {
+        font-size: 2.75rem;
+    }
+
+    section.after {
+        padding: 3rem 0 0 0;
+    }
+
+    section.after > div:not(.img-mobile) {
+        padding-left: .5rem;
+        padding-right: .5rem;
+    }
+
+    section.program .module-wrapper > .header {
+        gap: 1rem;
+    }
+
+}
+@media only screen and (max-width: 359px) {
+    html {
+        font-size: 12px;
+    }
+
 }
 
 
