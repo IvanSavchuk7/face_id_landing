@@ -2039,7 +2039,7 @@ section.video .left img {
         display: none;
     }
     section.for .content .item .main img {
-        width: 6.5rem;
+        width: 5.5rem;
         position: absolute;
         left: -2rem;
     }
@@ -2086,6 +2086,14 @@ section.video .left img {
     }
     section.exmaples .button {
         max-width: 75%;
+    }
+    section.for .content .item .main {
+        padding: .5rem .5rem .5rem 3.5rem;
+    }
+    section.for .content .item > img {
+        object-fit: contain;
+        display: flex;
+        align-self: baseline;
     }
 }
 @media only screen and (max-width: 600px) {
@@ -2212,6 +2220,21 @@ section.video .left img {
     }
     section.for .title, section.exmaples .title {
         font-size: 2.5rem;
+    }
+    section.for .content .item img {
+        width: 30%;
+    }
+    section.for .content .item:last-of-type .main img {
+        width: 4.5rem;
+    }
+    section.for .content .item .inner {
+        gap: 1rem;
+    }
+    section.for .content .item .main div {
+        font-size: 1.25rem;
+    }
+    section.for .content {
+        gap: 1rem;
     }
 }
 @media only screen and (max-width: 500px) {
@@ -2388,9 +2411,6 @@ section.video .left img {
     section.for .content .item {
         gap: 1rem;
     }
-    section.for .content .item img {
-        width: 35%;
-    }
 
     section.for .content .item .main {
         padding-left: 3.5rem;
@@ -2398,10 +2418,6 @@ section.video .left img {
 
     section.for .content .item:nth-of-type(2) .main {
         padding: .75rem 3rem .75rem .75rem;
-    }
-
-    section.for .content .item .inner {
-        gap: 1.5rem;
     }
 
     section.for .content .item .main div {
