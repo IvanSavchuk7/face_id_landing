@@ -84,27 +84,34 @@ html main {
     overflow: hidden;
 }
 section.video {
-    display: grid;
+    display: flex;
     position: relative;
     z-index: 20;
-    grid-template-columns: 1.2fr 1fr;
     align-items: center;
     gap: 2rem;
     padding: 4rem;
     box-sizing: border-box;
     background: #f25b92;
 }
+section.video .container > div {
+    flex: 1;
+}
 
 section.video .left {
     line-height: 1.35;
     font-size: 1.4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
-section.video .left span {
-    font-size: 3.5rem;
+section.video .left span:not(.color-white) {
+    font-size: 3rem;
     display: block;
     margin-bottom: 1rem;
 }
-
+section.video .left .button {
+    margin-top: 1rem;
+}
 section.video .right {
     position: relative;
     display: flex;
@@ -124,7 +131,7 @@ section.video .right video {
     aspect-ratio: 9 / 16;
     object-fit: contain;
 
-    outline: 3px solid #FFFFFF;
+    outline: 3px solid #f25b92;
 }
 
 /* Tablets */
@@ -922,13 +929,15 @@ section.exmaples .button {
 
     max-width: 35vw;
 }
-
+section.video .right .button {
+    display: none;
+}
 section.exmaples .examples-pagination {
     display: none;
 }
 section.video .container {
     background: #FFFFFF;
-    padding: 5rem 3rem 3rem 3rem;
+    padding: 3rem 3rem 3rem 3rem;
     display: flex;
     border-radius: 8px;
     gap: 1.25rem;
@@ -1524,8 +1533,8 @@ section.video .left img {
     section.qa .content > .help-btn {
         padding: 1.25rem 5rem;
     }
-    section.video .left span {
-        font-size: 3rem;
+    section.video .left span:not(.color-white) {
+        font-size: 2.5rem;
     }
     section.author > .content .right img {
         width: 100%;
@@ -1585,7 +1594,9 @@ section.video .left img {
     section.author .right::after {
         height: 50%;
     }
-
+    section.video .left .button {
+        width: 100%;
+    }
     section.after {
         padding: 3rem 3rem 3rem 0;
     }
@@ -1633,7 +1644,7 @@ section.video .left img {
     section.author {
         padding: 2rem;
     }
-    section.video .left span {
+    section.video .left span:not(.color-white) {
         font-size: 2.7rem;
     }
     section.video .left {
@@ -1693,8 +1704,14 @@ section.video .left img {
         width: 60%;
         gap: 2rem;
     }
-    section.video .left span {
+    section.video .left span:not(.color-white) {
         font-size: 2.5rem;
+    }
+    section.video .container {
+        padding: 2rem;
+    }
+    section.video {
+        padding: 3rem 2rem;
     }
     section.video .left {
         font-size: 1.1rem;
@@ -1812,6 +1829,18 @@ section.video .left img {
     }
     header .right .button {
         display: block;
+    }
+    section.video .left .button {
+        display: none;
+    }
+    section.video .right .button {
+        display: block;
+    }
+    section.video .left span:not(.color-white) {
+        font-size: 2.5rem;
+    }
+    section.video .right video {
+        max-width: 100%;
     }
     header .right img {
         margin-top: -2.5rem;
@@ -2186,7 +2215,12 @@ section.video .left img {
     section.author .left > .author-text .about {
         font-size: 1.4rem;
     }
-
+    section.video .left span:not(.color-white) {
+        font-size: 1.75rem;
+    }
+    section.video .right .button {
+        width: 100%;
+    }
     section.author .left > .achievements {
         flex-direction: column;
         width: 100%;
@@ -2374,6 +2408,9 @@ section.video .left img {
     section.video .right video {
         max-width: min(100%);
     }
+    section.video .left span:not(.color-white) {
+        font-size: 1.6rem;
+    }
     section.exmaples-shorts .title > div:last-child {
         font-size: 2rem;
     }
@@ -2470,7 +2507,7 @@ section.video .left img {
         background-image: none;
     }
     section.video .container {
-        padding: 4rem 2rem 2rem 2rem;
+        padding: 4rem 2rem 1rem 2rem;
     }
     section.video .button {
         font-size: 1.25rem;
@@ -2538,6 +2575,9 @@ section.video .left img {
     section.video {
         padding: 3rem 2rem;
     }
+    section.video .left span:not(.color-white) {
+        font-size: 1.9rem;
+    }
 }
 @media only screen and (max-width: 390px) {
     header .title > div.marquee-text {
@@ -2548,6 +2588,9 @@ section.video .left img {
     }
     section.video .left {
         font-size: .98rem;
+    }
+    section.video .left span:not(.color-white) {
+        font-size: 1.8rem;
     }
 }
 @media only screen and (max-width: 359px) {
