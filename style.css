@@ -221,7 +221,7 @@ header .right .pre {
     text-align: center;
     line-height: 115%;
     font-size: 1.25rem;
-    background: #f1f1f1;
+    background: #ffffff;
     border-radius: 100px;
     margin-top: -3rem;
     min-width: 75%;
@@ -302,7 +302,7 @@ section.for .content {
 section.for .content .item {
     display: flex;
     gap: 2rem;
-    padding: 1.5rem;
+    padding: 1.5rem 1.5rem 0 0;
     width: 75%;
 }
 section.for .content .item:first-of-type {
@@ -313,6 +313,7 @@ section.for .content .item:nth-of-type(2) {
     align-self: end;
     border: 1px solid #C9C9C9;
     background: #FFFFFF;
+    padding: 1.5rem 0 0 1.5rem;
 }
 section.for .content .item:nth-of-type(3) {
     background: #1D1D1D;
@@ -323,8 +324,12 @@ section.for .content .item .inner {
     gap: 2rem;
     width: 100%;
 }
-section.for .content .item img {
+section.for .content .item > img {
     width: 20%;
+    aspect-ratio: 3 / 5;
+
+    object-fit: contain;
+    object-position: left bottom;
 }
 section.for .content .item .main {
     display: flex;
@@ -436,16 +441,6 @@ section.author {
     display: flex;
     flex-direction: column;
     gap: 2rem;
-    background: linear-gradient(
-            to top,
-            #FFFFFF 0%,
-            #FFF5F9 15%,
-            #FFE5EF 30%,
-            #FFCEE0 45%,
-            #FBA9C8 60%,
-            #F781AD 80%,
-            #F25B92 100%
-    );
 }
 section.author > .content {
     display: flex;
@@ -464,6 +459,7 @@ section.author > .content .right img {
 }
 section.author > .content .left {
     display: flex;
+    justify-content: center;
     flex-direction: column;
     gap: 3rem;
     width: 40%;
@@ -500,6 +496,20 @@ section.author .left > .author-text .about {
 }
 section.author .left > .author-text .bottom {
     padding-top: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+section.author .left > .author-text .bottom .text {
+    display: flex;
+    gap: .5rem;
+}
+section.author .left > .author-text .bottom .num {
+    width: 1.5rem;
+    display: block;
+}
+section.author .left > .author-text .bottom .num img {
+    width: 1.5rem;
 }
 section.author .left > .achievements {
     display: flex;
@@ -791,148 +801,430 @@ section.program > .abs img {
 section.program .module-wrapper .toggle-btn img.mobile {
     display: none;
 }
-section.exmaples .title {
-    font-size: 5rem;
-    margin-bottom: 2rem;
-}
-section.exmaples > .title > div:last-child {
-    font-size: 2rem;
-}
+/* ========================================
+   EXAMPLES SECTION
+======================================== */
 
 section.exmaples {
     --primary: #F25B92;
-    background: #f25b92;
-    padding: 6rem;
+    --card-bg: #FFEDF4;
+    --arrow-color: #ED3285;
+    --label-color: #AB3264;
+    --text-color: #20191C;
+
+    background-color: var(--primary);
 
     background-image: url("assets/images/benefit-image-2.png");
     background-repeat: no-repeat;
     background-position: 97.5% 5%;
     background-size: 17.5% auto;
 
-    box-sizing: border-box;
-}
-
-section.exmaples .examples-container {
-    position: relative;
-
-    width: 100%;
-    margin: 24px auto 0;
+    padding: 6rem;
 
     box-sizing: border-box;
 }
+
+/* ========================================
+   SECTION TITLE
+======================================== */
+
+section.exmaples .title {
+    font-size: 5rem;
+    margin-bottom: 2rem;
+}
+
+section.exmaples > .title > div:last-child {
+    font-size: 2rem;
+}
+
+/* ========================================
+   GALLERY GRID
+======================================== */
 
 section.exmaples .examples-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4rem;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, auto);
+
+    align-items: stretch;
+
+    gap: clamp(16px, 2vw, 32px);
 
     width: 100%;
-    height: auto;
+    max-width: 1400px;
 
-    margin: 0;
+    margin: 0 auto;
+
+    box-sizing: border-box;
 }
-section.author .right {
-    position: relative;
-}
 
+/* ========================================
+   GENERAL CARD
+======================================== */
 
-section.author .right::after {
-    content: "";
-    position: absolute;
-    bottom: -10px;
-    left: 0;
-
-    width: 100%;
-    height: 20%;
-
-    background: linear-gradient(
-            to bottom,
-            rgba(255, 255, 255, 0) 0%,
-            rgba(255, 255, 255, 0.25) 30%,
-            rgba(255, 255, 255, 0.65) 65%,
-            rgba(255, 255, 255, 1) 100%
-    );
-
-    -webkit-backdrop-filter: blur(8px) saturate(140%);
-    backdrop-filter: blur(8px) saturate(140%);
-
-    -webkit-mask-image: linear-gradient(
-            to bottom,
-            transparent 0%,
-            #000 80%
-    );
-
-    mask-image: linear-gradient(
-            to bottom,
-            transparent 0%,
-            #000 80%
-    );
-
-    pointer-events: none;
-    z-index: 2;
-}
 section.exmaples .examples-card {
     position: relative;
-    isolation: isolate;
 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+
+    gap: 16px;
+    padding: clamp(12px, 1.5vw, 24px);
+
+    width: 100%;
+    min-width: 0;
+
+    background: var(--card-bg);
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 18px;
+
+    box-shadow:
+            0 8px 24px rgba(120, 0, 45, 0.08);
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* ========================================
+   STANDARD BEFORE / AFTER COMPARISON
+======================================== */
+
+section.exmaples .examples-comparison {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: clamp(5px, 0.8vw, 12px);
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* ========================================
+   PHOTO WRAPPER
+======================================== */
+
+section.exmaples .examples-photo {
     display: flex;
     flex-direction: column;
     align-items: center;
 
     gap: 10px;
-    padding: 10px;
 
     width: 100%;
-    height: auto;
     min-width: 0;
-
-    border: 1px solid rgba(255, 255, 255, 0.55);
-
-    background: rgba(255, 255, 255, 0.18);
-
-    -webkit-backdrop-filter: blur(14px) saturate(135%);
-    backdrop-filter: blur(14px) saturate(135%);
-
-    box-shadow:
-            inset 0 2px 8px rgba(255, 255, 255, 0.45),
-            inset 0 -2px 4px rgba(255, 255, 255, 0.12),
-            0 12px 32px rgba(120, 0, 45, 0.18);
-
-    box-sizing: border-box;
-    overflow: hidden;
 }
+
+/* ========================================
+   BEFORE / AFTER LABELS
+======================================== */
+
+section.exmaples .examples-label {
+    color: var(--label-color);
+
+    font-size: clamp(14px, 1.5vw, 24px);
+    line-height: 1.2;
+
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* ========================================
+   ALL PHOTOGRAPHS
+======================================== */
 
 section.exmaples .examples-card img {
     display: block;
 
     width: 100%;
     height: auto;
-    max-width: 100%;
+
     min-width: 0;
+    max-width: 100%;
 
     aspect-ratio: 3 / 4;
+
     object-fit: cover;
     object-position: center;
 
-    flex-shrink: 0;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
 
-    border: none;
+    box-sizing: border-box;
 
     user-select: none;
     -webkit-user-drag: none;
 }
 
+/* ========================================
+   CIRCULAR ARROW
+======================================== */
+
+section.exmaples .examples-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: clamp(28px, 3.5vw, 50px);
+    aspect-ratio: 1 / 1;
+
+    flex-shrink: 0;
+
+    background: var(--arrow-color);
+    color: #FFFFFF;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+section.exmaples .examples-arrow svg {
+    display: block;
+
+    width: 48%;
+    height: 48%;
+}
+
+/* ========================================
+   MAKEUP NAME
+======================================== */
+
+section.exmaples .examples-name {
+    color: var(--text-color);
+
+    font-size: clamp(18px, 1.8vw, 28px);
+    line-height: 1.3;
+
+    text-align: center;
+
+    padding: 4px 0;
+}
+
+/* ========================================
+   SPECIAL FIRST CARD
+   1 BEFORE + 2 AFTER
+======================================== */
+
+section.exmaples .examples-card-triple {
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 16px;
+}
+
+/* Single before photograph */
+
+section.exmaples .examples-before {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+}
+
+section.exmaples .examples-before img {
+    width: calc(50% - 6px);
+}
+
+/* Downward arrow */
+
+section.exmaples .examples-arrow-down {
+    margin: 0 auto;
+}
+
+section.exmaples .examples-arrow-down svg {
+    transform: rotate(90deg);
+}
+
+/* Two after photographs */
+
+section.exmaples .examples-after {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+
+    width: 100%;
+}
+
+section.exmaples .examples-after-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+
+    width: 100%;
+}
+
+/* ========================================
+   BOOKING BUTTON
+======================================== */
+
 section.exmaples .button {
     display: block;
 
-    margin: 3rem auto 0 auto;
+    margin: 3rem auto 0;
 
     max-width: 35vw;
 }
-section.video .right .button {
-    display: none;
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1100px) {
+
+    section.exmaples {
+        padding: 4rem 2rem;
+    }
+
+    section.exmaples .title {
+        font-size: 4rem;
+    }
+
+    section.exmaples > .title > div:last-child {
+        font-size: 1.6rem;
+    }
+
+    section.exmaples .examples-grid {
+        gap: 20px;
+    }
 }
-section.exmaples .examples-pagination {
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 830px) {
+
+    section.exmaples {
+        padding: 3rem 1rem;
+
+        background-size: 25% auto;
+        background-position: 97% 2%;
+    }
+
+    section.exmaples .title {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+    }
+
+    section.exmaples > .title > div:last-child {
+        font-size: 1.25rem;
+    }
+
+    section.exmaples .examples-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+
+        max-width: 600px;
+
+        gap: 16px;
+    }
+
+    section.exmaples .examples-card {
+        padding: 12px;
+        gap: 14px;
+
+        border-radius: 16px;
+    }
+
+    section.exmaples .examples-card-triple {
+        grid-column: auto;
+        grid-row: auto;
+
+        gap: 12px;
+    }
+
+    section.exmaples .examples-comparison {
+        gap: 6px;
+    }
+
+    section.exmaples .examples-photo {
+        gap: 8px;
+    }
+
+    section.exmaples .examples-card img {
+        border-radius: 10px;
+    }
+
+    section.exmaples .examples-label {
+        font-size: 1.1rem;
+    }
+
+    section.exmaples .examples-arrow {
+        width: clamp(28px, 7vw, 44px);
+    }
+
+    section.exmaples .examples-name {
+        font-size: 1.3rem;
+    }
+
+    section.exmaples .button {
+        max-width: 100%;
+        margin-top: 2rem;
+    }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 400px) {
+
+    section.exmaples {
+        padding: 2.5rem 12px;
+    }
+
+    section.exmaples .title {
+        font-size: 2.6rem;
+    }
+
+    section.exmaples .examples-card {
+        padding: 8px;
+        gap: 12px;
+
+        border-radius: 12px;
+    }
+
+    section.exmaples .examples-comparison {
+        gap: 5px;
+    }
+
+    section.exmaples .examples-card img {
+        border-radius: 8px;
+    }
+
+    section.exmaples .examples-label {
+        font-size: 0.9rem;
+    }
+
+    section.exmaples .examples-name {
+        font-size: 1.1rem;
+    }
+
+    section.exmaples .examples-arrow {
+        width: 28px;
+    }
+}
+section.video .right .button {
     display: none;
 }
 section.video .container {
@@ -1804,6 +2096,7 @@ section.video .left img {
     header {
         flex-direction: column;
         padding-top: 1rem;
+        padding-bottom: 1.5rem;
     }
     header .right .pre {
         font-size: 1.1rem;
@@ -1887,8 +2180,8 @@ section.video .left img {
 
     section.author {
         overflow: hidden;
-        padding: 3rem;
-        background: none;
+        padding: 3rem 3rem 0 3rem;
+        background: #FCE0F1;
     }
     section.author .content .right {
         display: none;
@@ -1897,18 +2190,6 @@ section.video .left img {
         width: 100%;
         align-items: center;
         gap: 2rem;
-    }
-    section.author {
-        background: linear-gradient(
-                to top,
-                #FFFFFF 0%,
-                #FFF5F9 15%,
-                #FFE5EF 30%,
-                #FFCEE0 45%,
-                #FBA9C8 60%,
-                #F781AD 80%,
-                #F25B92 100%
-        );
     }
     section.author .content .left .author-text {
         position: relative;
@@ -2069,7 +2350,10 @@ section.video .left img {
     }
     section.for .content .item {
         width: 100%;
-        padding: 1rem;
+        padding: 1rem 1rem 0 0;
+    }
+    section.for .content .item:nth-of-type(2) {
+        padding: 1rem 0 0 1rem;
     }
     section.for .content .item img {
         width: 30%;
@@ -2119,6 +2403,9 @@ section.video .left img {
     section.exmaples .examples-card {
         flex-direction: row;
     }
+    section.for .content .item:last-of-type .main {
+        padding-left: 2.5rem;
+    }
     section.exmaples .examples-card img {
         width: 50%;
         flex: 1;
@@ -2142,7 +2429,7 @@ section.video .left img {
     section.for .content .item > img {
         object-fit: contain;
         display: flex;
-        align-self: baseline;
+        align-self: end;
     }
     section.video .right {
         flex-direction: column;
@@ -2173,10 +2460,12 @@ section.video .left img {
         padding: 2rem 2rem;
     }
     section.for .content .item {
-        gap: 1.25rem;
-        padding: .75rem;
+        gap: .75rem;
+        padding: .75rem .75rem 0 0;
     }
-
+    section.for .content .item:nth-of-type(2) {
+        padding: .75rem 0 0 .75rem;
+    }
     section.for .content .item .inner .text, section.for .content .item .inner .text span {
         font-size: .9rem;
     }
@@ -2201,7 +2490,7 @@ section.video .left img {
 
     section.author,
     section.author .left > .author-text {
-        padding: 3rem 2rem;
+        padding: 3rem 2rem 0 2rem;
     }
 
     section.author .left > .author-text {
@@ -2335,7 +2624,7 @@ section.video .left img {
 }
 @media only screen and (max-width: 480px) {
     section.author {
-        padding: 1rem 0;
+        padding: 1rem 0 0 0;
     }
 
     section.after .after-row > .after-item {
@@ -2469,13 +2758,16 @@ section.video .left img {
     }
 
     section.for .content .item .inner .text, section.for .content .item .inner .text span {
-        font-size: .9rem;
+        font-size: .85rem;
+    }
+    section.exmaples .title .basenji-extralight {
+        font-size: 4.75rem;
     }
     section.for .title, section.exmaples .title {
         font-size: 4rem;
     }
     section.for .content .item {
-        gap: 1rem;
+        gap: .5rem;
     }
 
     section.for .content .item .main {
@@ -2487,7 +2779,7 @@ section.video .left img {
     }
 
     section.for .content .item .main div {
-        font-size: 1.25rem;
+        font-size: 1.15rem;
     }
 
     section.for .content .item .main img {
@@ -2599,5 +2891,504 @@ section.video .left img {
     }
 
 }
+/* ========================================
+   EXAMPLES SECTION
+======================================== */
 
+section.exmaples {
+    --primary: #F25B92;
+    --card-bg: #FFEDF4;
+    --arrow-color: #ED3285;
+    --label-color: #AB3264;
+
+    background-color: var(--primary);
+
+    background-image: url("assets/images/benefit-image-2.png");
+    background-repeat: no-repeat;
+    background-position: 97.5% 5%;
+    background-size: 17.5% auto;
+
+    padding: 6rem;
+
+    box-sizing: border-box;
+}
+
+/* ========================================
+   TITLE
+======================================== */
+
+section.exmaples .title {
+    font-size: 5rem;
+    margin-bottom: 2rem;
+}
+
+section.exmaples > .title > div:last-child {
+    font-size: 2rem;
+}
+
+/* ========================================
+   GALLERY GRID
+======================================== */
+
+section.exmaples .examples-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, auto);
+
+    align-items: stretch;
+
+    gap: 24px;
+
+    width: 100%;
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    box-sizing: border-box;
+}
+
+/* ========================================
+   GENERAL CARD
+======================================== */
+
+section.exmaples .examples-grid > .examples-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+
+    gap: 12px;
+    padding: 16px;
+
+    width: 100%;
+    height: auto;
+    min-width: 0;
+
+    background: var(--card-bg);
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 18px;
+
+    box-shadow:
+            0 8px 24px rgba(120, 0, 45, 0.08);
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* ========================================
+   STANDARD BEFORE / AFTER COMPARISON
+======================================== */
+
+section.exmaples .examples-comparison {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        auto
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* ========================================
+   PHOTO WRAPPER
+======================================== */
+
+section.exmaples .examples-photo {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* ========================================
+   BEFORE / AFTER LABELS
+======================================== */
+
+section.exmaples .examples-label {
+    color: var(--label-color);
+
+    font-size: clamp(14px, 1.5vw, 24px);
+    line-height: 1.2;
+
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* ========================================
+   PHOTOGRAPHS
+======================================== */
+
+section.exmaples .examples-card img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    min-width: 0;
+    max-width: 100%;
+
+    flex: none;
+
+    aspect-ratio: 3 / 4;
+
+    object-fit: cover;
+    object-position: center;
+
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+
+    box-sizing: border-box;
+
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* ========================================
+   PINK ARROW CIRCLE
+======================================== */
+
+section.exmaples .examples-arrow {
+    display: grid;
+    place-items: center;
+
+    align-self: center;
+
+    width: clamp(28px, 3vw, 44px);
+    aspect-ratio: 1 / 1;
+
+    flex-shrink: 0;
+
+    background: var(--arrow-color);
+    border-radius: 50%;
+
+    color: #FFFFFF;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+/* White SVG arrow */
+
+section.exmaples .examples-arrow svg {
+    display: block;
+
+    width: 52%;
+    height: 52%;
+
+    flex-shrink: 0;
+
+    fill: none;
+}
+
+section.exmaples .examples-arrow svg path {
+    fill: none;
+
+    stroke: #FFFFFF;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ========================================
+   FIRST CARD: ONE BEFORE + TWO AFTER
+======================================== */
+
+section.exmaples .examples-grid > .examples-card-triple {
+    grid-column: 1;
+    grid-row: 1 / 3;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+}
+
+/* Before photograph */
+
+section.exmaples .examples-before {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+section.exmaples .examples-card .examples-before img {
+    width: calc((100% - 12px) / 2);
+}
+
+/* Downward arrow */
+
+section.exmaples .examples-arrow-down {
+    margin: 0 auto;
+}
+
+section.exmaples .examples-arrow-down svg {
+    transform: rotate(90deg);
+}
+
+/* Two after photographs */
+
+section.exmaples .examples-after {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+section.exmaples .examples-after-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* ========================================
+   BOOKING BUTTON
+======================================== */
+
+section.exmaples .button {
+    display: block;
+
+    margin: 3rem auto 0;
+
+    max-width: 35vw;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1100px) {
+
+    section.exmaples {
+        padding: 4rem 2rem;
+    }
+
+    section.exmaples .title {
+        font-size: 4rem;
+    }
+
+    section.exmaples > .title > div:last-child {
+        font-size: 1.6rem;
+    }
+
+    section.exmaples .examples-grid {
+        gap: 20px;
+    }
+
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 830px) {
+
+    section.exmaples {
+        padding: 3rem 12px;
+
+        background-size: 25% auto;
+        background-position: 97% 2%;
+    }
+
+    section.exmaples .title {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+    }
+
+    section.exmaples > .title > div:last-child {
+        font-size: 1.25rem;
+    }
+
+    /* One card per row */
+
+    section.exmaples .examples-grid {
+        display: grid;
+
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        grid-auto-rows: auto;
+
+        gap: 16px;
+
+        width: 100%;
+        max-width: 600px;
+
+        margin: 0 auto;
+    }
+
+    /* General card */
+
+    section.exmaples .examples-grid > .examples-card {
+        display: flex;
+        flex-direction: column;
+
+        align-items: stretch;
+        justify-content: center;
+
+        width: 100%;
+        height: auto;
+
+        padding: 12px;
+        gap: 12px;
+
+        border-radius: 16px;
+    }
+
+    /* First card */
+
+    section.exmaples .examples-grid > .examples-card-triple {
+        grid-column: auto;
+        grid-row: auto;
+
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Standard horizontal comparisons */
+
+    section.exmaples .examples-comparison {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            auto
+            minmax(0, 1fr);
+
+        align-items: center;
+
+        gap: 6px;
+
+        width: 100%;
+    }
+
+    section.exmaples .examples-photo {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Photographs */
+
+    section.exmaples .examples-card img {
+        display: block;
+
+        width: 100%;
+        height: auto;
+
+        flex: none;
+
+        aspect-ratio: 3 / 4;
+
+        object-fit: cover;
+        object-position: center;
+
+        border-radius: 8px;
+    }
+
+    section.exmaples .examples-card .examples-before img {
+        width: calc((100% - 12px) / 2);
+    }
+
+    /* Arrows */
+
+    section.exmaples .examples-arrow {
+        width: clamp(28px, 7vw, 40px);
+    }
+
+    section.exmaples .examples-arrow svg {
+        width: 71%;
+        height: 71%;
+    }
+
+    /* Labels */
+
+    section.exmaples .examples-label {
+        font-size: clamp(14px, 4vw, 20px);
+    }
+
+    /* Booking button */
+
+    section.exmaples .button {
+        max-width: 100%;
+        margin-top: 2rem;
+    }
+
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 400px) {
+
+    section.exmaples {
+        padding: 2.5rem 10px;
+    }
+
+    section.exmaples .title {
+        font-size: 2.6rem;
+    }
+
+    section.exmaples .examples-grid > .examples-card {
+        padding: 8px;
+        border-radius: 12px;
+    }
+
+    section.exmaples .examples-comparison {
+        gap: 5px;
+    }
+
+    section.exmaples .examples-arrow {
+        width: 26px;
+    }
+
+}
+header .right .pre span {
+    position: relative;
+    display: inline-block;
+}
+
+header .right .pre span::after {
+    content: "";
+    position: absolute;
+    bottom: -16px;
+    right: 0%;
+    width: 66%;
+    height: 17px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 18'%3E%3Cpath d='M3 14 C55 3 154 -3 217 7 C151 1 66 9 9 18 Q1 18 3 14Z' fill='%23F25B92'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    pointer-events: none;
+}
+header .text span.fixel-semibold {
+    color: #f25b92;
+}
 
