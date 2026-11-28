@@ -2341,6 +2341,9 @@ section.video .left img {
     section.program .content {
         padding: 0;
     }
+    section.for {
+        background-position: 0 60%, 100% 2%
+    }
 }
 @media only screen and (max-width: 600px) {
     section.extra > .content > .row > div .text br {
@@ -2466,6 +2469,9 @@ section.video .left img {
     }
     section.program .title > div {
         font-size: 3rem;
+    }
+    section.for .title, section.exmaples .title {
+        font-size: 2.5rem;
     }
 }
 @media only screen and (max-width: 500px) {
@@ -2657,6 +2663,12 @@ section.video .left img {
     section.program .details > .bottom > .results .left .item, section.program .details > .bottom > .results .right .item,
     section.program .details > .top .item .text {
         font-size: 1.1rem;
+    }
+    section.for .title, section.exmaples .title {
+        font-size: 2.5rem;
+    }
+    section.for {
+        background-image: none;
     }
 }
 @media only screen and (max-width: 420px) {
