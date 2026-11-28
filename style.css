@@ -2544,7 +2544,10 @@ section.video .left img {
         font-size: 2.1rem;
     }
     section.video .left span {
-        font-size: 1.55rem;
+        font-size: 1.75rem;
+    }
+    section.video .left {
+        font-size: .98rem;
     }
 }
 @media only screen and (max-width: 359px) {
