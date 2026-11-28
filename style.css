@@ -1657,6 +1657,9 @@ section.author .content .author-text .abs-mobile {
 section.after .img-mobile {
     display: none;
 }
+header .title > div.marquee-text span:last-of-type {
+    color: #f25b92;
+}
 section.tariffs .includes > .list > .available > .item > .text .list >div,
 section.tariffs .includes > .list > .unavailable > .item > .text .list> div {
     display: flex;
@@ -2168,7 +2171,7 @@ section.video .left img {
     section.benefits .button > span {
         padding-top: 2rem;
     }
-    header .title > div.marquee-text br:last-of-type {
+    header .title > div.marquee-text span br:last-of-type {
         display: none;
     }
     br.mobile {
@@ -2761,7 +2764,7 @@ section.video .left img {
         font-size: .85rem;
     }
     section.exmaples .title .basenji-extralight {
-        font-size: 4.75rem;
+        font-size: 4rem;
     }
     section.for .title, section.exmaples .title {
         font-size: 4rem;
@@ -3224,7 +3227,7 @@ section.exmaples .button {
     }
 
     section.exmaples > .title > div:last-child {
-        font-size: 1.25rem;
+        font-size: 2rem;
     }
 
     /* One card per row */
