@@ -221,10 +221,7 @@ header .right .pre {
     min-width: 75%;
     padding: .75rem 2.5rem;
 
-    box-shadow:
-            0 -10px 20px 10px rgba(255, 255, 255, 0.95),
-            0 -20px 35px 15px rgba(255, 255, 255, 0.75),
-            0 0 15px 5px rgba(255, 255, 255, 0.8);
+    box-shadow: 0 -5px 13px 0px rgba(255, 255, 255, 0.95), 0 0px 56px -10px rgba(255, 255, 255, 0.75), 0 0 15px 5px rgba(255, 255, 255, 0.8);
 
     position: relative;
     z-index: 2;
@@ -789,127 +786,6 @@ section.exmaples > .title > div:last-child {
     font-size: 2rem;
 }
 
-section.examples-vertical .swiper-container {
-    position: relative;
-
-    width: 100%;
-    max-width: 420px;
-
-    margin: 24px auto 0;
-    padding-right: 26px;
-
-    box-sizing: border-box;
-}
-
-section.examples-vertical .modules-swiper {
-    width: 100%;
-    height: clamp(400px, 165vw, 800px);
-
-    border-radius: 18px;
-    overflow: hidden;
-}
-
-section.examples-vertical .swiper-wrapper {
-    display: flex;
-}
-
-section.examples-vertical .swiper-slide {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-
-    gap: 10px;
-
-    box-sizing: border-box;
-    overflow: hidden;
-}
-
-section.examples-vertical .swiper-slide img {
-    display: block;
-
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-
-    object-fit: cover;
-    object-position: center;
-    border-radius: 16px;
-
-    user-select: none;
-    -webkit-user-drag: none;
-}
-
-section.examples-vertical .swiper-pagination {
-    position: absolute;
-
-    top: 50%;
-    right: 4px;
-    bottom: auto;
-    left: auto;
-
-    width: 10px;
-    height: auto;
-
-    transform: translateY(-50%);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    gap: 10px;
-}
-
-section.examples-vertical .swiper-pagination-bullet {
-    width: 8px;
-    height: 8px;
-
-    margin: 0 !important;
-
-    border-radius: 20px;
-    background: #E5DCE0;
-    opacity: 1;
-
-    cursor: pointer;
-
-    transition:
-            height 0.35s ease,
-            background 0.35s ease,
-            box-shadow 0.35s ease;
-}
-section.examples-vertical .swiper-pagination-bullet-active {
-    height: 28px;
-
-    background: var(--primary);
-
-    box-shadow:
-            0 0 8px rgba(242, 91, 146, 0.45),
-            0 0 16px rgba(242, 91, 146, 0.20);
-}
-
-@media (min-width: 830px) {
-    section.examples-vertical .swiper-container {
-        max-width: 460px;
-        padding-right: 32px;
-    }
-
-    section.examples-vertical .modules-swiper {
-        height: 800px;
-    }
-
-    section.examples-vertical .swiper-slide {
-        gap: 14px;
-    }
-}
-.modules-swiper .swiper-wrapper {
-    padding-right: 10%; /* makes the 5th slide peek on the right */
-}
-
-.modules-swiper .swiper-slide img {
-    width: 100%;
-    display: block;
-}
-
 section.exmaples {
     --primary: #F25B92;
     background: #f25b92;
@@ -984,18 +860,30 @@ section.author .right::after {
 }
 section.exmaples .examples-card {
     position: relative;
+    isolation: isolate;
 
     display: flex;
     flex-direction: column;
+    align-items: center;
+
     gap: 10px;
+    padding: 10px;
 
     width: 100%;
     height: auto;
     min-width: 0;
-    background: #FFFFFF;
+
+    border: 1px solid rgba(255, 255, 255, 0.55);
+
+    background: rgba(255, 255, 255, 0.18);
+
+    -webkit-backdrop-filter: blur(14px) saturate(135%);
+    backdrop-filter: blur(14px) saturate(135%);
+
     box-shadow:
-            0 8px 25px rgba(242, 91, 146, 0.12),
-            inset 0 1px 2px rgba(255, 255, 255, 0.9);
+            inset 0 2px 8px rgba(255, 255, 255, 0.45),
+            inset 0 -2px 4px rgba(255, 255, 255, 0.12),
+            0 12px 32px rgba(120, 0, 45, 0.18);
 
     box-sizing: border-box;
     overflow: hidden;
@@ -1007,42 +895,18 @@ section.exmaples .examples-card img {
     width: 100%;
     height: auto;
     max-width: 100%;
+    min-width: 0;
+
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center;
 
     flex-shrink: 0;
-
-    object-fit: contain;
-    object-position: center;
 
     border: none;
 
     user-select: none;
     -webkit-user-drag: none;
-}
-
-section.exmaples .examples-number {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-    padding: 1rem;
-
-    font-size: 1rem;
-    font-weight: 500;
-    letter-spacing: 2px;
-
-    color: #a65a77;
-
-    flex-shrink: 0;
-}
-
-section.exmaples .examples-number span {
-    display: block;
-
-    width: 24px;
-    height: 1px;
-
-    background: var(--primary);
 }
 
 section.exmaples .button {
@@ -1057,155 +921,6 @@ section.exmaples .examples-pagination {
     display: none;
 }
 
-@media (max-width: 830px) {
-
-    section.exmaples {
-        padding: 3rem 1.5rem;
-
-        background-position: 97.5% 2%;
-        background-size: 25% auto;
-    }
-
-    section.exmaples .examples-container {
-        width: 100%;
-        max-width: 440px;
-
-        margin: 24px auto 0;
-        padding-right: 24px;
-    }
-
-    section.exmaples .examples-grid {
-        display: flex;
-        flex-direction: column;
-
-        gap: 2.5rem;
-        width: 100%;
-        height: 100%;
-    }
-
-    section.exmaples .examples-card {
-        display: flex;
-        flex-direction: column;
-
-        gap: 4px;
-
-        width: 100%;
-        height: 100%;
-
-        padding: 4px;
-
-        border: none;
-
-        box-shadow: none;
-        flex-shrink: 0;
-        overflow: hidden;
-    }
-
-    section.exmaples .examples-card img {
-        width: 100%;
-        height: auto;
-
-        flex-shrink: 0;
-
-        object-fit: contain;
-        object-position: center;
-    }
-
-    section.exmaples .examples-number {
-        margin-top: auto;
-        padding: 1rem;
-
-        font-size: 1rem;
-    }
-
-    section.exmaples .examples-pagination {
-        position: absolute;
-
-        top: 50%;
-        right: 2px;
-        bottom: auto;
-        left: auto;
-
-        width: 10px;
-        height: auto;
-
-        transform: translateY(-50%);
-
-        display: flex;
-        flex-direction: column;
-
-        align-items: center;
-        justify-content: center;
-
-        gap: 10px;
-    }
-
-    section.exmaples .examples-pagination
-    .swiper-pagination-bullet {
-        display: block;
-
-        width: 7px;
-        height: 7px;
-
-        margin: 0;
-
-        border: none;
-        border-radius: 20px;
-
-        background: #dedede;
-        opacity: 1;
-
-        cursor: pointer;
-
-        flex-shrink: 0;
-
-        transition:
-                height 0.3s ease,
-                background 0.3s ease,
-                box-shadow 0.3s ease;
-    }
-
-    section.exmaples .examples-pagination
-    .swiper-pagination-bullet-active {
-        height: 28px;
-
-        background: var(--primary);
-
-        box-shadow:
-                0 0 8px rgba(242, 91, 146, 0.35);
-    }
-    section.exmaples .button {
-        width: 100%;
-        max-width: 440px;
-
-        margin: 2rem auto 0;
-
-        box-sizing: border-box;
-    }
-}
-
-@media (max-width: 400px) {
-
-    section.exmaples {
-        padding: 2.5rem 1rem;
-    }
-
-    section.exmaples .examples-container {
-        padding-right: 18px;
-    }
-
-    section.exmaples .examples-card {
-        padding: 2px;
-        gap: 4px;
-
-    }
-
-
-    section.exmaples .examples-number {
-        padding: 0.75rem;
-
-        font-size: 0.875rem;
-    }
 }
 section.extra > .title {
     width: 100%;
@@ -2088,16 +1803,18 @@ section.video .left img {
         display: block;
     }
     header .right img {
-        margin-top: -4.5rem;
+        margin-top: -2.5rem;
         position: relative;
         z-index: 1;
     }
+    header .title > div.marquee-text {
+        font-size: 2.75rem;
+    }
     header .right .pre {
         min-width: 65%;
-        margin-top: -4rem;
     }
     header .button {
-        width: 80%;
+        width: 75%;
         padding: 1.25rem 1rem;
     }
     section.personal-brand {
@@ -2117,6 +1834,9 @@ section.video .left img {
     section.program .button > span,
     section.benefits .button > span {
         padding-top: 2rem;
+    }
+    header .title > div.marquee-text br:last-of-type {
+        display: none;
     }
     br.mobile {
         display: block;
@@ -2149,7 +1869,7 @@ section.video .left img {
     }
     section.exmaples {
         background-position: 100% 0;
-        padding: 3rem 15vw;
+        padding: 3rem 1.5rem;
     }
     section.author .content .author-text .abs-mobile {
         display: block;
@@ -2269,7 +1989,10 @@ section.video .left img {
     }
     section.program .module-wrapper:first-child .toggle-btn {
         background: #F25B92;
-    }g
+    }
+    header .right img {
+        width: 75%;
+    }
     header > .abs {
         display: none;
     }
@@ -2344,6 +2067,26 @@ section.video .left img {
     section.for {
         background-position: 0 60%, 100% 2%
     }
+    section.exmaples .examples-card {
+        flex-direction: row;
+    }
+    section.exmaples .examples-card img {
+        width: 50%;
+        flex: 1;
+        object-fit: cover;
+        display: block;
+    }
+    section.exmaples .title {
+        font-size: 4rem;
+    }
+    section.exmaples .examples-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    section.exmaples .button {
+        max-width: 75%;
+    }
 }
 @media only screen and (max-width: 600px) {
     section.extra > .content > .row > div .text br {
@@ -2351,7 +2094,7 @@ section.video .left img {
     }
 
     header .right img {
-        width: 100%;
+        width: 80%;
     }
 
     header .title > div.marquee-text {
@@ -2367,9 +2110,6 @@ section.video .left img {
     }
     section.program {
         padding: 2rem 2rem;
-    }
-    section.program .title > div:first-child {
-        padding-left: 7rem;
     }
     section.for .content .item {
         gap: 1.25rem;
@@ -2461,7 +2201,7 @@ section.video .left img {
     }
 
     header .right img {
-        margin-top: -3.25rem;
+        margin-top: -2rem;
     }
 
     body > main > section.qa > div.content > div.question-wrapper > div.left.fixel-regular {
@@ -2564,7 +2304,9 @@ section.video .left img {
         height: 2.5rem;
         min-width: 2.5rem;
     }
-
+    header .right .text {
+        font-size: 1.15rem;
+    }
     section.program > .content {
         padding: 0 .5rem;
     }
@@ -2589,8 +2331,20 @@ section.video .left img {
     }
 
     header {
-        padding-left: 1rem;
-        padding-right: 1rem;
+        padding-left: .75rem;
+        padding-right: .75rem;
+    }
+    header .right .pre {
+        margin-top: -1rem;
+    }
+    header .right .text {
+        margin: .75rem auto;
+    }
+    header .right img {
+        width: 100%;
+    }
+    header .title > div.marquee-text {
+        font-size: 2.1rem;
     }
     section.program {
         padding: 2rem 1rem;
@@ -2618,7 +2372,7 @@ section.video .left img {
     }
 
     header .right img {
-        margin-top: -2.5rem;
+        margin-top: -1rem;
     }
 
     header .title-wrapper .logo {
@@ -2676,7 +2430,7 @@ section.video .left img {
         font-size: 14px;
     }
     section.exmaples {
-        padding: 3rem 10vw;
+        padding: 3rem 1rem;
     }
 
     section.author .left > .author-text .bottom {
@@ -2707,7 +2461,9 @@ section.video .left img {
         padding-left: .5rem;
         padding-right: .5rem;
     }
-
+    header .title > div.marquee-text {
+        font-size: 2.25rem;
+    }
     section.program .module-wrapper > .header {
         gap: 1rem;
     }
@@ -2716,6 +2472,11 @@ section.video .left img {
     }
     section.exmaples > .title > div:last-child {
         font-size: 2.5rem;
+    }
+}
+@media only screen and (max-width: 390px) {
+    header .title > div.marquee-text {
+        font-size: 2.1rem;
     }
 }
 @media only screen and (max-width: 359px) {
