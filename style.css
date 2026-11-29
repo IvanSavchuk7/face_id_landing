@@ -329,7 +329,7 @@ section.for .content .item > img {
 }
 section.for .content .item:first-of-type {
     background-color: #F25B92;
-    background-image: url("assets/images/for-1.png");
+    background-image: url("assets/images/for-1.webp");
 }
 section.for .content .item:nth-of-type(2) {
     flex-direction: row-reverse;
@@ -340,14 +340,14 @@ section.for .content .item:nth-of-type(2) {
     border: 1px solid #C9C9C9;
 
     background-color: #FFFFFF;
-    background-image: url("assets/images/for-2.png");
+    background-image: url("assets/images/for-2.webp");
     background-position: 100% 100%;
 
     padding: 1.5rem;
 }
 section.for .content .item:nth-of-type(3) {
     background-color: #1D1D1D;
-    background-image: url("assets/images/for-3.png");
+    background-image: url("assets/images/for-3.webp");
 }
 section.for .content .item .inner {
     display: flex;
@@ -1780,6 +1780,9 @@ section.qa .help-btn .text {
     display: flex;
     align-items: center;
 }
+.disclaimer a {
+    text-decoration: underline;
+}
 @media screen and (min-width: 2560px) and (max-width: 3840px) {
     html {
         font-size: 24px;
@@ -2963,6 +2966,10 @@ section.qa .help-btn .text {
     }
     section.for {
         background-image: none;
+        padding: 2rem 5px;
+    }
+    section.for .content .item .inner {
+        width: 70%;
     }
     section.video .container {
         padding: 4rem 2rem 1rem 2rem;
@@ -3036,6 +3043,9 @@ section.qa .help-btn .text {
     section.video .left span:not(.color-white) {
         font-size: 1.9rem;
     }
+    section.for .content .item .inner {
+        width: 73%;
+    }
 }
 @media only screen and (max-width: 390px) {
     header .title > div.marquee-text {
@@ -3050,6 +3060,9 @@ section.qa .help-btn .text {
     section.video .left span:not(.color-white) {
         font-size: 1.8rem;
     }
+}
+@media only screen and (max-width: 380px) {
+    background-size: auto 90%;
 }
 @media only screen and (max-width: 359px) {
     html {
