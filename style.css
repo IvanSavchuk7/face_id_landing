@@ -272,10 +272,10 @@ section.video .button {
 
     color: #ffffff;
     cursor: pointer;
-    padding: 1.5rem 1rem;
+    padding: 1.25rem 1rem;
     margin-bottom: 1rem;
     text-align: center;
-    font-size: 1.5rem;
+    font-size: 1.75rem;
 }
 header .right .button {
     display: none;
@@ -295,41 +295,64 @@ section.for .title {
     margin-bottom: 2rem;
 }
 section.for .content {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 1fr;
+
+    align-items: stretch;
     gap: 2rem;
 }
 section.for .content .item {
     display: flex;
     gap: 2rem;
-    padding: 1.5rem 1.5rem 0 0;
+    padding: 1.5rem;
+
+    justify-content: flex-end;
+    justify-self: start;
+    align-self: stretch;
+
     width: 75%;
+    min-width: 0;
+    height: auto;
+
+    background-size: auto 100%;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+
+    box-sizing: border-box;
+
+}
+section.for .content .item > img {
+    display: none; !important;
 }
 section.for .content .item:first-of-type {
-    background: #F25B92;
+    background-color: #F25B92;
+    background-image: url("assets/images/for-1.png");
 }
 section.for .content .item:nth-of-type(2) {
     flex-direction: row-reverse;
-    align-self: end;
+
+    justify-self: end;
+    align-self: stretch;
+
     border: 1px solid #C9C9C9;
-    background: #FFFFFF;
-    padding: 1.5rem 0 0 1.5rem;
+
+    background-color: #FFFFFF;
+    background-image: url("assets/images/for-2.png");
+    background-position: 100% 100%;
+
+    padding: 1.5rem;
 }
 section.for .content .item:nth-of-type(3) {
-    background: #1D1D1D;
+    background-color: #1D1D1D;
+    background-image: url("assets/images/for-3.png");
 }
 section.for .content .item .inner {
     display: flex;
     flex-direction: column;
     gap: 2rem;
-    width: 100%;
-}
-section.for .content .item > img {
-    width: 20%;
-    aspect-ratio: 3 / 5;
-
-    object-fit: contain;
-    object-position: left bottom;
+    width: 75%;
+    align-self: flex-end;
 }
 section.for .content .item .main {
     display: flex;
@@ -406,18 +429,6 @@ section.personal-brand .button {
 section.author .button:first-child {
     align-self: center;
     margin-right: 6rem;
-}
-header .button > span,
-section.exmaples .button > span,
-section.personal-brand .button > span,
-section.author .button > span,
-section.program .button > span,
-section.benefits .button > span {
-    width: 100%;
-    height: 100%;
-    padding-top: 2.8rem;
-    padding-left: 1rem;
-    text-align: center;
 }
 br.mobile {
     display: none;
@@ -2183,7 +2194,7 @@ section.video .left img {
 
     section.author {
         overflow: hidden;
-        padding: 3rem 3rem 0 3rem;
+        padding: 3rem 0;
         background: #FCE0F1;
     }
     section.author .content .right {
@@ -2242,7 +2253,7 @@ section.video .left img {
         margin-bottom: -2rem;
     }
     section.author .content .left .img-mobile img {
-        width: 80%;
+        width: 100%;
     }
     section.author .left > .nums > div > div:first-child {
         font-size: 2rem;
@@ -2353,10 +2364,13 @@ section.video .left img {
     }
     section.for .content .item {
         width: 100%;
-        padding: 1rem 1rem 0 0;
+        padding: 1rem;
     }
     section.for .content .item:nth-of-type(2) {
-        padding: 1rem 0 0 1rem;
+        padding: 1rem;
+    }
+    section.for .content .item .inner {
+        width: 73%;
     }
     section.for .content .item img {
         width: 30%;
@@ -2378,6 +2392,9 @@ section.video .left img {
         width: 5.5rem;
         position: absolute;
         left: -2rem;
+    }
+    section.exmaples .title .basenji-extralight {
+        font-size: 4rem;
     }
     section.for .content .item .main div {
         font-size: 1.35rem;
@@ -2429,11 +2446,6 @@ section.video .left img {
     section.for .content .item .main {
         padding: .5rem .5rem .5rem 3.5rem;
     }
-    section.for .content .item > img {
-        object-fit: contain;
-        display: flex;
-        align-self: end;
-    }
     section.video .right {
         flex-direction: column;
         gap: 1.5rem;
@@ -2462,12 +2474,10 @@ section.video .left img {
     section.program {
         padding: 2rem 2rem;
     }
-    section.for .content .item {
-        gap: .75rem;
-        padding: .75rem .75rem 0 0;
-    }
+    section.for .content .item,
     section.for .content .item:nth-of-type(2) {
-        padding: .75rem 0 0 .75rem;
+        gap: .75rem;
+        padding: .75rem;
     }
     section.for .content .item .inner .text, section.for .content .item .inner .text span {
         font-size: .9rem;
@@ -2493,7 +2503,7 @@ section.video .left img {
 
     section.author,
     section.author .left > .author-text {
-        padding: 3rem 2rem 0 2rem;
+        padding: 3rem 0;
     }
 
     section.author .left > .author-text {
@@ -2571,9 +2581,6 @@ section.video .left img {
     section.for .title, section.exmaples .title {
         font-size: 2.5rem;
     }
-    section.for .content .item img {
-        width: 30%;
-    }
     section.for .content .item:last-of-type .main img {
         width: 4.5rem;
     }
@@ -2627,7 +2634,7 @@ section.video .left img {
 }
 @media only screen and (max-width: 480px) {
     section.author {
-        padding: 1rem 0 0 0;
+        padding: 2rem 0 0 0;
     }
 
     section.after .after-row > .after-item {
@@ -2688,7 +2695,9 @@ section.video .left img {
         gap: 1rem;
     }
     section.exmaples .button {
-        font-size: 1.25rem;
+        font-size: 1.5rem;
+        padding: 1rem;
+        width: 100%;
     }
     section.exmaples-shorts .title > div:first-child {
         font-size: 2.5rem;
