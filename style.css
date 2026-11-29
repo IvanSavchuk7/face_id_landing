@@ -242,10 +242,12 @@ header .right .text {
 }
 header .button,
 section.exmaples .button,
-section.video .button {
+section.video .button,
+section.program .button {
     width: 75%;
     border: 5px solid transparent;
     border-radius: 100px;
+    display: block;
 
     background:
             linear-gradient(
@@ -400,32 +402,6 @@ section.for .content .item:nth-of-type(2) .inner .text span {
     text-align: right;
 }
 
-section.personal-brand .button,
-section.author .button,
-section.program .button,
-section.benefits .button {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    flex-direction: row;
-    background-image: url("assets/images/button-bg.png");
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-    height: 9rem;
-    width: 100%;
-    text-align: center;
-    font-size: 1.2rem;
-    margin-left: -2rem;
-}
-section.personal-brand .button,
-section.author .button,
-section.program .button,
-section.benefits .button {
-    width: 25rem;
-}
-section.personal-brand .button {
-    margin: 2rem auto;
-}
 section.author .button:first-child {
     align-self: center;
     margin-right: 6rem;
@@ -794,10 +770,6 @@ section.program .details.hidden {
     max-height: 2000px;
     opacity: 1;
 }
-section.program .button,
-section.benefits .button {
-    margin: 2rem auto 0 auto;
-}
 section.program > .abs {
     position: absolute;
     right: 0;
@@ -1084,10 +1056,6 @@ section.exmaples .examples-after-grid {
     width: 100%;
 }
 
-/* ========================================
-   BOOKING BUTTON
-======================================== */
-
 section.exmaples .button {
     display: block;
 
@@ -1095,10 +1063,6 @@ section.exmaples .button {
 
     max-width: 35vw;
 }
-
-/* ========================================
-   TABLET
-======================================== */
 
 @media (max-width: 1100px) {
 
@@ -1193,10 +1157,6 @@ section.exmaples .button {
         margin-top: 2rem;
     }
 }
-
-/* ========================================
-   SMALL MOBILE
-======================================== */
 
 @media (max-width: 400px) {
 
@@ -1699,6 +1659,127 @@ section.video .left img {
     margin-bottom: -1rem;
     margin-top: -5rem;
 }
+.disclaimer {
+    margin: 1.5rem auto;
+    display: block;
+    padding: 0 2rem;
+    opacity: .5;
+    text-align: center;
+    font-size: .95rem;
+    font-family: 'Inter', sans-serif;
+}
+section.tariffs .disclaimer span {
+    font-weight: 1000;
+    font-family: "Fixel Semibold", sans-serif;
+    opacity: 1;
+    text-align: center;
+    font-size: .8rem;
+}
+section.qa {
+    padding: 5rem 3rem;
+    background-image: url(assets/images/author-bg.webp);
+    background-repeat: no-repeat;
+    background-position: 0 35vw;
+    background-size: 100% 100%;
+}
+section.qa .title {
+    font-size: 5rem;
+    text-align: center;
+}
+section.qa .content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+section.author .content .author-text br.mobile {
+    display: none;
+}
+section.qa .content > .question-wrapper {
+    display: flex;
+    width: fit-content;
+    margin: -3rem auto 0 auto;
+    gap: 2rem;
+}
+section.qa .content > .question-wrapper .left {
+    align-self: center;
+}
+section.qa .content > .question-wrapper .right {
+    align-self: flex-end;
+    padding-bottom: 2rem;
+}
+section.qa .content > .question-wrapper .center {
+    flex: 2;
+}
+section.qa .content > .question-wrapper .center img {
+    width: 100%;
+    height: 100%;
+}
+section.qa .content > .help-text {
+    margin: auto;
+    font-size: 2rem;
+}
+section.qa .content > .help-btn {
+    width: fit-content;
+    border-radius: 800px;
+    padding: 1.75rem 7.5rem;
+    display: flex;
+    margin: auto;
+    gap: 1rem;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+section.qa .content > .text-bottom {
+    font-size: 2rem;
+    text-align: center;
+    margin-top: 1rem;
+}
+section.for .button {
+    display: none;
+}
+footer {
+    padding: 7.5rem 3rem 0 3rem;
+    display: flex;
+    flex-direction: column;
+}
+footer .icon-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+footer .icon-wrapper a {
+    width: 2.75rem;
+    height: 2.75rem;
+}
+footer .icon-wrapper a img {
+    width: 100%;
+    height: 100%;
+}
+footer .links {
+    padding-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+footer .links > a {
+    color: #A0A0A0;
+    position: relative;
+    z-index: 1000;
+}
+section.qa .help-btn .text {
+    display: flex;
+    align-items: center;
+}
+footer .beauty-text {
+    font-size: calc(100vw / 4.35);
+    text-align: center;
+    margin-bottom: calc((100vw / 4) / 4 * -1);
+    margin-top: -2rem;
+}
+section.qa .help-btn .text {
+    display: flex;
+    align-items: center;
+}
 @media screen and (min-width: 2560px) and (max-width: 3840px) {
     html {
         font-size: 24px;
@@ -1778,16 +1859,6 @@ section.video .left img {
     html {
         font-size: 18px;
     }
-    header > .offer > .button,
-    section.personal-brand .button,
-    section.author .button,
-    section.program .button,
-    section.benefits .button {
-        height: 8rem;
-    }
-    header > .offer > .button {
-        flex: 2.25;
-    }
     section.after .right > .wrapper > .after-row {
         gap: 2rem;
     }
@@ -1851,6 +1922,12 @@ section.video .left img {
     section.author .left > .achievements .text {
         font-size: .9rem;
     }
+    section.qa {
+        padding: 5rem 10rem;
+    }
+    section.qa .content > .help-btn {
+        padding: 1.25rem 5rem;
+    }
 }
 @media only screen and (min-width: 830px) and (max-width: 1340px) {
     section.tariffs > .content {
@@ -1867,16 +1944,6 @@ section.video .left img {
 @media only screen and (min-width: 1024px) and (max-width: 1239px) {
     html {
         font-size: 16px;
-    }
-    header > .offer > .button,
-    section.personal-brand .button,
-    section.author .button,
-    section.program .button,
-    section.benefits .button {
-        height: 7.5rem;
-    }
-    header > .offer > .button {
-        flex: 2.5;
     }
     header > .offer .offer-text {
         font-size: 1.4rem;
@@ -1994,7 +2061,7 @@ section.video .left img {
     section.exmaples {
         padding: 2rem 3rem;
     }
-    header .button, section.exmaples .button {
+    header .button, section.exmaples .button, section.program .button {
         padding: 1.25rem 1rem;
     }
     section.author {
@@ -2092,6 +2159,19 @@ section.video .left img {
         z-index: 5;
         position: relative;
     }
+    section.qa {
+        padding: 4rem 5rem;
+    }
+    section.qa .content > .help-btn {
+        padding: 1.25rem 5rem;
+    }
+    section.qa .content > .question-wrapper .right,
+    section.qa .content > .question-wrapper .left {
+        font-size: 1.1rem;
+    }
+    section.qa .content > .question-wrapper {
+        gap: 1rem;
+    }
 }
 @media only screen and (min-width: 830px) and (max-width: 940px) {
     section.extra > .title .abs {
@@ -2160,7 +2240,7 @@ section.video .left img {
     header .right .pre {
         min-width: 65%;
     }
-    header .button {
+    header .button, section.author button, section.program .button, section.exmaples .button {
         width: 75%;
         padding: 1.25rem 1rem;
     }
@@ -2168,19 +2248,6 @@ section.video .left img {
         background-position: -70% 0;
         background-repeat: no-repeat;
         background-size: 70% 70%;
-    }
-    section.personal-brand .button,
-    section.author .button,
-    section.program .button,
-    section.benefits .button {
-        max-width: 450px;
-        height: 7rem;
-    }
-    section.personal-brand .button > span,
-    section.author .button > span,
-    section.program .button > span,
-    section.benefits .button > span {
-        padding-top: 2rem;
     }
     header .title > div.marquee-text span br:last-of-type {
         display: none;
@@ -2223,6 +2290,55 @@ section.video .left img {
     }
     section.author .button {
         align-self: center !important;
+    }
+    section.qa .content > .question-wrapper {
+        flex-direction: column;
+        width: 100%;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    section.qa .content > .question-wrapper > div {
+        order: 2;
+        width: 50%;
+    }
+    section.qa .content > .question-wrapper > div br {
+        display: none;
+    }
+    section.qa .content > .question-wrapper > .center {
+        order: 1;
+        max-width: 450px;
+    }
+    section.qa .content > .question-wrapper > .left {
+        align-self: baseline;
+    }
+    section.qa .content > .question-wrapper > .right {
+        align-self: flex-end;
+        font-family: "Fixel Semibold", sans-serif;
+    }
+    section.qa .content > .help-btn {
+        padding: 1.75rem 7.5rem;
+    }
+    section.qa .content > .help-btn .text {
+        font-size: 1.75rem;
+    }
+    section.qa .content > .text-bottom br {
+        display: none;
+    }
+    section.qa .content > .text-bottom span:last-child {
+        font-family: "Fixel Semibold", sans-serif;
+    }
+    section.qa .content > .text-bottom span:first-child {
+        display: block;
+        text-align: end;
+    }
+    section.qa .title {
+        font-size: 4rem;
+    }
+    section.qa {
+        padding: 4rem 3rem;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
     }
     section.author .button:first-child {
         margin-right: 0;
@@ -2356,9 +2472,6 @@ section.video .left img {
     header > .title-wrapper > .title-offer br {
         display: none;
     }
-    header > .offer > .button {
-        margin-bottom: 2rem;
-    }
     section.for {
         padding: 2rem 1rem;
     }
@@ -2368,6 +2481,9 @@ section.video .left img {
     }
     section.for .content .item:nth-of-type(2) {
         padding: 1rem;
+    }
+    .disclaimer {
+        padding: 0 1rem;
     }
     section.for .content .item .inner {
         width: 73%;
@@ -2520,7 +2636,8 @@ section.video .left img {
     section.video .left span:not(.color-white) {
         font-size: 1.75rem;
     }
-    section.video .right .button {
+    section.video .right .button,
+    section.program .button {
         width: 100%;
     }
     section.author .left > .achievements {
@@ -2592,6 +2709,42 @@ section.video .left img {
     }
     section.for .content {
         gap: 1rem;
+    }
+    section.qa .content > .help-btn {
+        padding: 1.75rem 7.5rem;
+    }
+    section.qa .content > .help-btn .text {
+        font-size: 1.5rem;
+    }
+    footer .links {
+        gap: 1.5rem;
+    }
+    footer .icon-wrapper a {
+        width: 4rem;
+        height: 4rem;
+    }
+    footer .links > a {
+        font-size: 1.1rem;
+    }
+    footer {
+        padding: 5rem 3rem 0 3rem;
+    }
+    section.qa .content > .question-wrapper .right, section.qa .content > .question-wrapper .left {
+        font-size: 1rem;
+        line-height: 130%;
+        width: 60%;
+    }
+    section.qa .title {
+        font-size: 3.25rem;
+    }
+    section.qa .content > .question-wrapper {
+        margin-top: -2rem;
+    }
+    footer .beauty-text {
+        margin-top: 0;
+    }
+    section.qa {
+        padding: 4rem 1rem;
     }
 }
 @media only screen and (max-width: 500px) {
@@ -2694,7 +2847,8 @@ section.video .left img {
     section.program .module-wrapper > .header {
         gap: 1rem;
     }
-    section.exmaples .button {
+    section.exmaples .button,
+    section.program .button {
         font-size: 1.5rem;
         padding: 1rem;
         width: 100%;
@@ -3181,21 +3335,15 @@ section.exmaples .examples-after-grid {
     min-width: 0;
 }
 
-/* ========================================
-   BOOKING BUTTON
-======================================== */
 
-section.exmaples .button {
+section.exmaples .button,
+section.program .button {
     display: block;
 
     margin: 3rem auto 0;
 
     max-width: 35vw;
 }
-
-/* ========================================
-   TABLET
-======================================== */
 
 @media (max-width: 1100px) {
 
@@ -3345,18 +3493,14 @@ section.exmaples .button {
         font-size: clamp(14px, 4vw, 20px);
     }
 
-    /* Booking button */
 
-    section.exmaples .button {
+    section.exmaples .button,
+    section.program .button {
         max-width: 100%;
         margin-top: 2rem;
     }
 
 }
-
-/* ========================================
-   SMALL MOBILE
-======================================== */
 
 @media (max-width: 400px) {
 
