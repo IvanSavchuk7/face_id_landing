@@ -104,7 +104,7 @@ section.video .left {
     flex-direction: column;
     justify-content: center;
 }
-section.video .left span:not(.color-white) {
+section.video .left span.basenji-light {
     font-size: 3rem;
     display: block;
     margin-bottom: 1rem;
@@ -424,7 +424,7 @@ section.program .title > div:first-child {
     padding-left: 14rem;
 }
 section.author {
-    padding: 2rem 4rem;
+    padding-top: 2rem;
     display: flex;
     flex-direction: column;
     gap: 2rem;
@@ -450,6 +450,7 @@ section.author > .content .left {
     flex-direction: column;
     gap: 3rem;
     width: 40%;
+    padding-left: 4rem;
 }
 section.author .left > .nums {
     display: flex;
@@ -1660,9 +1661,11 @@ section.video .left img {
     margin-top: -5rem;
 }
 .disclaimer {
+    width: 75%;
+    max-width: 35vw;
     margin: 1.5rem auto;
     display: block;
-    padding: 0 2rem;
+    padding: 0 1rem;
     opacity: .5;
     text-align: center;
     font-size: .95rem;
@@ -1782,6 +1785,17 @@ section.qa .help-btn .text {
 }
 .disclaimer a {
     text-decoration: underline;
+}
+header .right .disclaimer,
+section.video .right .disclaimer {
+    display: none;
+}
+section.video .left .disclaimer {
+    margin: 0;
+    padding: 1rem .5rem;
+}
+header .left .disclaimer {
+    margin: -1.7rem auto 0 auto;
 }
 @media screen and (min-width: 2560px) and (max-width: 3840px) {
     html {
@@ -2067,9 +2081,7 @@ section.qa .help-btn .text {
     header .button, section.exmaples .button, section.program .button {
         padding: 1.25rem 1rem;
     }
-    section.author {
-        padding: 2rem 1rem;
-    }
+
     section.author > .content .right {
         display: flex;
     }
@@ -2080,8 +2092,8 @@ section.qa .help-btn .text {
         width: 60%;
         gap: 2rem;
     }
-    section.video .left span:not(.color-white) {
-        font-size: 2.5rem;
+    section.video .left span.basenji-light {
+        font-size: 2.5rem; !important;
     }
     section.video .container {
         padding: 2rem;
@@ -2175,6 +2187,15 @@ section.qa .help-btn .text {
     section.qa .content > .question-wrapper {
         gap: 1rem;
     }
+    header .button, section.exmaples .button, section.video .button, section.program .button,.disclaimer  {
+        width: 85%;
+    }
+    section.exmaples .button, section.program .button {
+        max-width: 45vw !important;
+    }
+    .disclaimer {
+        max-width: 45vw;
+    }
 }
 @media only screen and (min-width: 830px) and (max-width: 940px) {
     section.extra > .title .abs {
@@ -2223,8 +2244,12 @@ section.qa .help-btn .text {
     section.video .left .button {
         display: none;
     }
+    section.author > .content .left {
+        padding-left: 0;
+    }
     section.video .right .button {
         display: block;
+        width: 100%;
     }
     section.video .left span:not(.color-white) {
         font-size: 2.5rem;
@@ -2244,8 +2269,26 @@ section.qa .help-btn .text {
         min-width: 65%;
     }
     header .button, section.author button, section.program .button, section.exmaples .button {
+        width: 100%;
+        padding: 1rem 1rem;
+    }
+    header .title-wrapper .disclaimer,
+    section.video .left .disclaimer {
+        display: none;
+    }
+    .disclaimer {
+        margin: 1rem auto;
+    }
+    section.video .disclaimer {
+        margin-top: -1rem;
+        font-size: .8rem;
+        padding: 0;
+    }
+    section.video .container {
+        padding: 2.25rem;
+    }
+    header .button {
         width: 75%;
-        padding: 1.25rem 1rem;
     }
     section.personal-brand {
         background-position: -70% 0;
@@ -2254,6 +2297,10 @@ section.qa .help-btn .text {
     }
     header .title > div.marquee-text span br:last-of-type {
         display: none;
+    }
+    header .disclaimer {
+        padding: 0 1rem;
+        width: 75%;
     }
     br.mobile {
         display: block;
@@ -2266,6 +2313,16 @@ section.qa .help-btn .text {
         overflow: hidden;
         padding: 3rem 0;
         background: #FCE0F1;
+    }
+    header .right .disclaimer, section.video .right .disclaimer {
+        display: block;
+    }
+    .disclaimer {
+        max-width: 100%;
+    }
+    section.video .disclaimer,
+    .disclaimer {
+        font-size: .9rem;
     }
     section.author .content .right {
         display: none;
@@ -2624,11 +2681,15 @@ section.qa .help-btn .text {
     section.author .left > .author-text {
         padding: 3rem 0;
     }
-
+    .disclaimer {
+        width: 100%;
+    }
     section.author .left > .author-text {
         padding: 2rem;
     }
-
+    section.video .disclaimer {
+        font-size: .8rem;
+    }
     section.author .content .left .img-mobile img {
         width: 100%;
     }
@@ -2661,7 +2722,10 @@ section.qa .help-btn .text {
     section.author .left > .achievements > div br {
         display: none;
     }
-
+    header .disclaimer {
+        padding: 0 1rem;
+        width: 80%;
+    }
     section.after .right > .wrapper > .after-row {
         padding: 1rem .5rem;
         gap: 1rem;
@@ -2825,7 +2889,11 @@ section.qa .help-btn .text {
     section.qa .content > .help-btn {
         padding: 1.25rem 5rem;
     }
-
+    header .disclaimer {
+        padding: 0 1rem;
+        width: 100%;
+        margin: 0.5rem auto;
+    }
     section.qa .content > .help-text {
         font-size: 1.5rem;
         font-family: "Fixel Semibold", sans-serif;
@@ -2884,7 +2952,7 @@ section.qa .help-btn .text {
         margin: .75rem auto;
     }
     section.video {
-        padding: 3rem 2.5rem;
+        padding: 3rem 1.5rem;
     }
     header .right img {
         width: 100%;
@@ -2975,7 +3043,7 @@ section.qa .help-btn .text {
         padding: 4rem 2rem 1rem 2rem;
     }
     section.video .button {
-        font-size: 1.25rem;
+        font-size: 1.5rem;
         padding: 1rem;
     }
 }
@@ -3508,9 +3576,12 @@ section.program .button {
 
 
     section.exmaples .button,
-    section.program .button {
+    section.program .button,
+    header .button,
+    section.video .button {
         max-width: 100%;
         margin-top: 2rem;
+        font-size: 1.5rem;
     }
 
 }
