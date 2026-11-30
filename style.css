@@ -2981,7 +2981,11 @@ header .left .disclaimer {
     section.video .button{
         min-width: 100%;
     }
-
+    header .button,
+    section.exmaples .button {
+        min-width: 90%;
+        max-width: 90%;
+    }
     header .right .pre {
         padding: 1rem 1.5rem;
     }
@@ -3579,7 +3583,6 @@ section.program .button {
     section.program .button,
     header .button,
     section.video .button {
-        max-width: 100%;
         margin-top: 2rem;
         font-size: 1.5rem;
     }
